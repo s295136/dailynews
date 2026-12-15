@@ -1,6 +1,8 @@
 import os
 import re
+import json
 import glob
+import base64
 import shutil
 import hashlib
 import urllib.parse
@@ -16,6 +18,27 @@ HEADERS = {
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     )
+}
+
+# 對應每組圖片代號的專屬新聞搜尋關鍵字補強（可依主題精準對齊）
+KEY_HINTS = {
+    "IMG_IRAN_1": "美伊衝突 以色列 伊朗 川普 2026",
+    "IMG_IRAN_2": "荷姆茲海峽 油輪 伊朗 中東",
+    "IMG_FED_1": "聯準會 Fed 華許 美股 紐約證交所",
+    "IMG_FED_2": "川普 簽署 法案 白宮",
+    "IMG_USCN_1": "G20 邁阿密 川普 習近平",
+    "IMG_USCN_2": "美中 晶片 貿易 談判",
+    "IMG_UKR_1": "俄烏戰爭 無人機 烏克蘭 俄羅斯",
+    "IMG_UKR_2": "烏克蘭 空襲 札波羅熱",
+    "IMG_ASIA_1": "美軍 航艦 橫須賀 印太",
+    "IMG_ASIA_2": "美軍 飛彈 印太 部署",
+    "IMG_TWARMS_1": "台灣 F-16 Block 70 戰機 軍售",
+    "IMG_TWARMS_2": "台灣 MQ-9B 無人機 空軍",
+    "IMG_GLOBAL_1": "全球股市 紐約證交所 華爾街",
+    "IMG_TWSTK_1": "台股 加權指數 台積電",
+    "IMG_TWSTK_2": "輝達 黃仁勳 AI 晶片",
+    "IMG_HOUSE_1": "台灣 房市 建案 房貸 央行",
+    "IMG_HOUSE_2": "台北 住宅 房地產 建案",
 }
 
 
@@ -42,70 +65,94 @@ def extract_og_image(article_url: str) -> str | None:
             tag = soup.find("meta", attrs={attr: val})
             if tag and tag.get("content"):
                 return urljoin(resp.url, tag["content"].strip())
-    except Exception as e:
-        print(f"[略過] 無法解析來源圖片 ({article_url}): {e}")
+    except Exception:
+        pass
     return None
 
 
-def search_news_image_by_query(query: str, used_hashes: set) -> str | None:
-    """透過 Google News RSS 依關鍵字搜尋新聞，並抓取不重複的代表圖"""
+def download_image_as_data_uri(img_url: str, used_hashes: set) -> tuple[str | None, str | None]:
+    """下載圖片並去重，同時存檔至 dist/images/ 並回傳 (相對路徑, data_uri)"""
+    try:
+        resp = requests.get(img_url, headers=HEADERS, timeout=15)
+        resp.raise_for_status()
+        content = resp.content
+        if len(content) < 10_000:  # 過濾小於 10KB 的圖示或防盜連佔位圖
+            return None, None
+
+        digest = hashlib.sha256(content).hexdigest()[:12]
+        if digest in used_hashes:
+            return None, None
+
+        content_type = resp.headers.get("Content-Type", "image/jpeg").split(";")[0].strip()
+        if not content_type.startswith("image/"):
+            content_type = "image/jpeg"
+
+        ext = ".png" if "png" in content_type else ".webp" if "webp" in content_type else ".jpg"
+        filename = f"news_{digest}{ext}"
+        filepath = os.path.join(IMG_DIR, filename)
+        with open(filepath, "wb") as f:
+            f.write(content)
+
+        used_hashes.add(digest)
+        b64 = base64.b64encode(content).decode("ascii")
+        data_uri = f"data:{content_type};base64,{b64}"
+        return f"images/{filename}", data_uri
+    except Exception:
+        return None, None
+
+
+def search_news_image(query: str, used_hashes: set) -> tuple[str | None, str | None]:
+    """透過 Google News RSS 搜尋新聞並抓取不重複的 og:image"""
     encoded_q = urllib.parse.quote(query)
     rss_url = f"https://news.google.com/rss/search?q={encoded_q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
     try:
         resp = requests.get(rss_url, headers=HEADERS, timeout=12)
         resp.raise_for_status()
         root = ET.fromstring(resp.text)
-        links = [item.find("link").text for item in root.findall(".//item")[:5] if item.find("link") is not None]
+        links = [
+            item.find("link").text
+            for item in root.findall(".//item")[:6]
+            if item.find("link") is not None and item.find("link").text
+        ]
         for link in links:
             og_img = extract_og_image(link)
             if og_img:
-                saved = download_image(og_img, used_hashes)
-                if saved:
-                    return saved
+                rel_path, data_uri = download_image_as_data_uri(og_img, used_hashes)
+                if data_uri:
+                    return rel_path, data_uri
     except Exception as e:
-        print(f"[略過] 關鍵字搜尋失敗 ({query}): {e}")
-    return None
+        print(f"[略過] 搜尋失敗 ({query}): {e}")
+    return None, None
 
 
-def download_image(img_url: str, used_hashes: set) -> str | None:
-    """下載圖片至 dist/images/，若符合大小且未重複則回傳相對路徑"""
-    try:
-        resp = requests.get(img_url, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-        content = resp.content
-        if len(content) < 8_000:  # 過濾小於 8KB 的縮圖、Logo 或追蹤像素
-            return None
+def collect_slide_queries(soup: BeautifulSoup) -> dict[str, str]:
+    """從簡報各投影片的標題與新聞卡片自動組合搜尋關鍵字"""
+    queries = dict(KEY_HINTS)
+    for slide in soup.select("section.slide[data-slide]"):
+        slide_num = slide.get("data-slide")
+        if slide_num == "0":
+            continue
+        img_tag = slide.select_one("img[data-img]")
+        if not img_tag:
+            continue
+        key = img_tag.get("data-img", "")
+        title_el = slide.select_one(".slide-title")
+        fact_els = slide.select(".fact-title")
+        tabs = slide.select(".photo-tab-btn")
 
-        digest = hashlib.sha256(content).hexdigest()[:12]
-        if digest in used_hashes:
-            return None  # 圖片去重
+        title_clean = re.sub(r"^.*?[：｜]\s*", "", title_el.get_text(strip=True)) if title_el else ""
+        if key and fact_els:
+            f1 = re.sub(r"^\d+/\d+\s*", "", fact_els[0].get_text(strip=True))[:28]
+            queries[key] = f"{title_clean} {f1}".strip()
 
-        content_type = resp.headers.get("Content-Type", "")
-        ext = ".png" if "png" in content_type else ".webp" if "webp" in content_type else ".jpg"
-        filename = f"news_{digest}{ext}"
-        filepath = os.path.join(IMG_DIR, filename)
+        # 若有第 2 張切換分頁按鈕，也為 *_2 組合精準關鍵字
+        key_2 = key.replace("_1", "_2")
+        if len(tabs) > 1 and len(fact_els) > 1:
+            tab2_text = tabs[1].get_text(strip=True)
+            f2 = re.sub(r"^\d+/\d+\s*", "", fact_els[1].get_text(strip=True))[:24]
+            queries[key_2] = f"{tab2_text} {f2}".strip()
 
-        with open(filepath, "wb") as f:
-            f.write(content)
-        used_hashes.add(digest)
-        return f"images/{filename}"
-    except Exception:
-        return None
-
-
-def build_query_from_container(container) -> str:
-    """從卡片/投影片區塊萃取出最適合搜尋新聞照片的關鍵字"""
-    if not container:
-        return ""
-    heading = container.find(["h1", "h2", "h3"])
-    title_text = heading.get_text(" ", strip=True) if heading else ""
-    # 去掉開頭的「1｜」、「2.」等編號
-    title_text = re.sub(r"^\d+\s*[｜|．.\-]\s*", "", title_text)
-
-    # 擷取內文第一點或圖說作為補充關鍵字
-    li = container.find(["li", "figcaption", "p"])
-    detail_text = li.get_text(" ", strip=True)[:35] if li else ""
-    return f"{title_text} {detail_text}".strip()
+    return queries
 
 
 def main():
@@ -114,47 +161,46 @@ def main():
     print(f"正在處理完整簡報檔案: {source_html}")
 
     with open(source_html, "r", encoding="utf-8") as f:
-        soup = BeautifulSoup(f.read(), "lxml")
+        raw_html = f.read()
+
+    # 1. 解析 HTML 裡的 const IMG = { ... }; 字典
+    match = re.search(r"const\s+IMG\s*=\s*(\{.*?\});", raw_html, flags=re.DOTALL)
+    if not match:
+        raise ValueError("在 HTML 中找不到 const IMG = {...}; 圖片資料結構")
+
+    img_dict: dict[str, str] = json.loads(match.group(1))
+    soup = BeautifulSoup(raw_html, "lxml")
+    queries_map = collect_slide_queries(soup)
 
     used_hashes = set()
-    img_tags = soup.find_all("img")
-    print(f"共偵測到 {len(img_tags)} 張圖片標籤")
+    updated_count = 0
 
-    for idx, img in enumerate(img_tags, start=1):
-        container = img.find_parent(["article", "section", "div", "figure", "li"])
-        new_src = None
-
-        # 1. 優先尋找區塊內的外部新聞連結 (<a href="http...">)
-        if container:
-            for a in container.find_all("a", href=True):
-                href = a["href"].strip()
-                if href.startswith("http") and "drive.google.com" not in href and "github.io" not in href:
-                    og_img_url = extract_og_image(href)
-                    if og_img_url:
-                        new_src = download_image(og_img_url, used_hashes)
-                        if new_src:
-                            break
-
-        # 2. 若區塊內沒有超連結（例如僅標註 <span class="src"> 媒體名稱），改用標題+內文搜尋新聞圖
-        if not new_src:
-            query = build_query_from_container(container) or img.get("alt", "").strip()
-            if query:
-                new_src = search_news_image_by_query(query, used_hashes)
-
-        if new_src:
-            img["src"] = new_src
-            print(f"[{idx}/{len(img_tags)}] 已更新並去重圖片 -> {new_src}")
+    for idx, (img_key, old_val) in enumerate(img_dict.items(), start=1):
+        query = queries_map.get(img_key, img_key)
+        print(f"[{idx}/{len(img_dict)}] {img_key} 搜尋關鍵字: {query}")
+        rel_path, new_data_uri = search_news_image(query, used_hashes)
+        if new_data_uri:
+            img_dict[img_key] = new_data_uri
+            updated_count += 1
+            print(f"   ✔ 已更新並去重 -> {rel_path}")
         else:
-            print(f"[{idx}/{len(img_tags)}] 保留原圖: {img.get('src', '')[:60]}")
+            # 若抓圖失敗則保留原圖，並把原圖雜湊加入去重集合
+            if old_val.startswith("data:image"):
+                used_hashes.add(hashlib.sha256(old_val.encode("utf-8")).hexdigest()[:12])
+            print(f"   ⚠ 無法取得新圖，保留原始圖片")
+
+    # 2. 將更新後的 IMG 字典寫回 HTML
+    new_img_js = f"const IMG = {json.dumps(img_dict, ensure_ascii=False)};"
+    updated_html = raw_html[:match.start()] + new_img_js + raw_html[match.end():]
 
     output_path = os.path.join(DIST_DIR, "index.html")
     with open(output_path, "w", encoding="utf-8") as f:
-        f.write(str(soup))
+        f.write(updated_html)
 
     if source_html != "latest.html":
         shutil.copy(output_path, os.path.join(DIST_DIR, os.path.basename(source_html)))
 
-    print("打包完成，準備部署至 gh-pages。")
+    print(f"完成！共更新 {updated_count}/{len(img_dict)} 張不重複新聞照片，準備部署至 gh-pages。")
 
 
 if __name__ == "__main__":
