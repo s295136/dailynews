@@ -78,6 +78,9 @@ def extract_article_images(article_url: str) -> list[str]:
     try:
         resp = requests.get(article_url, headers=HEADERS, timeout=15, allow_redirects=True)
         resp.raise_for_status()
+        # Google News 中轉頁只有 Google 標誌，沒有新聞照片，直接略過
+        if urlparse(resp.url).netloc == "news.google.com":
+            return found
         soup = BeautifulSoup(resp.text, "lxml")
 
         # 1. Meta tags (og:image / twitter:image)
