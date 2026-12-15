@@ -20,7 +20,7 @@ permissions:
   contents: write
 
 env:
-  DRIVE_FILE_ID: "1DyMCq_ODsppRW37Lv_tC8LnQr29IBbYs"
+  DRIVE_FILE_ID: "1mAzdZ7cYgQzDBBH6307TIi3rEEVcMURL"
 
 jobs:
   build-and-deploy:
