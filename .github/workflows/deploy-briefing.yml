@@ -39,12 +39,6 @@ jobs:
         run: |
           pip install requests beautifulsoup4 lxml gdown
 
-      - name: Download latest.html from Google Drive
-        run: |
-          # 移除舊的本地簡報檔，確保一定處理剛從 Google Drive 下載的最新 latest.html
-          rm -f briefing_*.html
-          gdown "https://drive.google.com/uc?id=${DRIVE_FILE_ID}" -O latest.html
-
       - name: Fetch news images & build index.html
         run: |
           python scripts/fetch_images.py
