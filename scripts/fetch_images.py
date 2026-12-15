@@ -9,18 +9,20 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 DIST_DIR = "dist"
 IMG_DIR = os.path.join(DIST_DIR, "images")
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    )
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-# 對應每組圖片代號的專屬新聞搜尋關鍵字補強（可依主題精準對齊）
+# 對應每組圖片代號的專屬新聞搜尋關鍵字補強（當指定網址抓取失敗時的第二道備援）
 KEY_HINTS = {
     "IMG_IRAN_1": "美伊衝突 以色列 伊朗 川普 2026",
     "IMG_IRAN_2": "荷姆茲海峽 油輪 伊朗 中東",
@@ -58,29 +60,38 @@ def find_latest_briefing() -> str:
 def extract_og_image(article_url: str) -> str | None:
     """從新聞來源頁面擷取 og:image 或 twitter:image"""
     try:
-        resp = requests.get(article_url, headers=HEADERS, timeout=12, allow_redirects=True)
+        resp = requests.get(article_url, headers=HEADERS, timeout=15, allow_redirects=True)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "lxml")
-        for attr, val in [("property", "og:image"), ("name", "twitter:image")]:
+        for attr, val in [
+            ("property", "og:image"),
+            ("name", "twitter:image"),
+            ("property", "og:image:secure_url"),
+        ]:
             tag = soup.find("meta", attrs={attr: val})
             if tag and tag.get("content"):
                 return urljoin(resp.url, tag["content"].strip())
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"   [WARN] 解析新聞頁面失敗 ({article_url}): {e}")
     return None
 
 
-def download_image_as_data_uri(img_url: str, used_hashes: set) -> tuple[str | None, str | None]:
+def download_image_as_data_uri(img_url: str, used_hashes: set, referer: str | None = None) -> tuple[str | None, str | None]:
     """下載圖片並去重，同時存檔至 dist/images/ 並回傳 (相對路徑, data_uri)"""
     try:
-        resp = requests.get(img_url, headers=HEADERS, timeout=15)
+        parsed = urlparse(img_url)
+        ref = referer or f"{parsed.scheme}://{parsed.netloc}/"
+        req_headers = {**HEADERS, "Referer": ref}
+        resp = requests.get(img_url, headers=req_headers, timeout=18)
         resp.raise_for_status()
         content = resp.content
         if len(content) < 10_000:  # 過濾小於 10KB 的圖示或防盜連佔位圖
+            print(f"   [WARN] 圖片過小略過 ({len(content)} bytes): {img_url}")
             return None, None
 
         digest = hashlib.sha256(content).hexdigest()[:12]
         if digest in used_hashes:
+            print(f"   [WARN] 圖片重複略過 ({digest}): {img_url}")
             return None, None
 
         content_type = resp.headers.get("Content-Type", "image/jpeg").split(";")[0].strip()
@@ -97,12 +108,28 @@ def download_image_as_data_uri(img_url: str, used_hashes: set) -> tuple[str | No
         b64 = base64.b64encode(content).decode("ascii")
         data_uri = f"data:{content_type};base64,{b64}"
         return f"images/{filename}", data_uri
-    except Exception:
+    except Exception as e:
+        print(f"   [WARN] 下載圖片失敗 ({img_url}): {e}")
         return None, None
 
 
+def fetch_from_c_target(val: str, used_hashes: set) -> tuple[str | None, str | None]:
+    """方案 C 優先通道：直接從 AI 鎖定的 article:URL 或直接圖片網址抓取原圖"""
+    if not isinstance(val, str):
+        return None, None
+    val = val.strip()
+    if val.startswith("article:"):
+        article_url = val[len("article:"):].strip()
+        og_img = extract_og_image(article_url)
+        if og_img:
+            return download_image_as_data_uri(og_img, used_hashes, referer=article_url)
+    elif val.startswith("http://") or val.startswith("https://"):
+        return download_image_as_data_uri(val, used_hashes)
+    return None, None
+
+
 def search_news_image(query: str, used_hashes: set) -> tuple[str | None, str | None]:
-    """透過 Google News RSS 搜尋新聞並抓取不重複的 og:image"""
+    """第二道備援：透過 Google News RSS 搜尋新聞並抓取不重複的 og:image"""
     encoded_q = urllib.parse.quote(query)
     rss_url = f"https://news.google.com/rss/search?q={encoded_q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
     try:
@@ -121,12 +148,12 @@ def search_news_image(query: str, used_hashes: set) -> tuple[str | None, str | N
                 if data_uri:
                     return rel_path, data_uri
     except Exception as e:
-        print(f"[略過] 搜尋失敗 ({query}): {e}")
+        print(f"   [略過] RSS 搜尋失敗 ({query}): {e}")
     return None, None
 
 
 def collect_slide_queries(soup: BeautifulSoup) -> dict[str, str]:
-    """從簡報各投影片的標題與新聞卡片自動組合搜尋關鍵字"""
+    """從簡報各投影片的標題與新聞卡片自動組合搜尋關鍵字（供 RSS 備援使用）"""
     queries = dict(KEY_HINTS)
     for slide in soup.select("section.slide[data-slide]"):
         slide_num = slide.get("data-slide")
@@ -145,7 +172,6 @@ def collect_slide_queries(soup: BeautifulSoup) -> dict[str, str]:
             f1 = re.sub(r"^\d+/\d+\s*", "", fact_els[0].get_text(strip=True))[:28]
             queries[key] = f"{title_clean} {f1}".strip()
 
-        # 若有第 2 張切換分頁按鈕，也為 *_2 組合精準關鍵字
         key_2 = key.replace("_1", "_2")
         if len(tabs) > 1 and len(fact_els) > 1:
             tab2_text = tabs[1].get_text(strip=True)
@@ -176,18 +202,28 @@ def main():
     updated_count = 0
 
     for idx, (img_key, old_val) in enumerate(img_dict.items(), start=1):
+        print(f"[{idx}/{len(img_dict)}] 處理 {img_key} ...")
+
+        # 第一優先：方案 C 指定新聞網址（article:https://... 或 https://...）
+        rel_path, new_data_uri = fetch_from_c_target(old_val, used_hashes)
+        if new_data_uri:
+            img_dict[img_key] = new_data_uri
+            updated_count += 1
+            print(f"   ✔ [C選圖直抓] 已更新並去重 -> {rel_path}")
+            continue
+
+        # 第二備援：方案 A 關鍵字搜尋補圖
         query = queries_map.get(img_key, img_key)
-        print(f"[{idx}/{len(img_dict)}] {img_key} 搜尋關鍵字: {query}")
+        print(f"   → 啟動關鍵字備援搜尋: {query}")
         rel_path, new_data_uri = search_news_image(query, used_hashes)
         if new_data_uri:
             img_dict[img_key] = new_data_uri
             updated_count += 1
-            print(f"   ✔ 已更新並去重 -> {rel_path}")
+            print(f"   ✔ [關鍵字備援] 已更新並去重 -> {rel_path}")
         else:
-            # 若抓圖失敗則保留原圖，並把原圖雜湊加入去重集合
-            if old_val.startswith("data:image"):
+            if isinstance(old_val, str) and old_val.startswith("data:image"):
                 used_hashes.add(hashlib.sha256(old_val.encode("utf-8")).hexdigest()[:12])
-            print(f"   ⚠ 無法取得新圖，保留原始圖片")
+            print(f"   ⚠ 無法取得新圖，保留原始值（前端將自動渲染資訊圖卡）")
 
     # 2. 將更新後的 IMG 字典寫回 HTML
     new_img_js = f"const IMG = {json.dumps(img_dict, ensure_ascii=False)};"
