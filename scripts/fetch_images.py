@@ -45,35 +45,70 @@ KEY_HINTS = {
 
 
 def find_latest_briefing() -> str:
-    """優先尋找最新日期的 briefing_YYYY-MM-DD.html（排除 summary），否則退回 latest.html"""
-    files = [
+    """優先使用最新更新的 latest.html（內含方案 C 指定新聞網址），其次才找 briefing_YYYY-MM-DD.html"""
+    candidates = []
+    if os.path.exists("latest.html"):
+        candidates.append("latest.html")
+    briefings = [
         f for f in sorted(glob.glob("briefing_*.html"), reverse=True)
         if "summary" not in f.lower()
     ]
-    if files:
-        return files[0]
-    if os.path.exists("latest.html"):
-        return "latest.html"
-    raise FileNotFoundError("找不到 briefing_YYYY-MM-DD.html 或 latest.html")
+    candidates.extend(briefings)
+
+    if not candidates:
+        raise FileNotFoundError("找不到 latest.html 或 briefing_YYYY-MM-DD.html")
+
+    # 1. 優先挑選內含 "article:" 方案 C 指定網址的檔案（排除舊版純 SVG 佔位檔）
+    for path in candidates:
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                if '"article:' in f.read():
+                    return path
+        except Exception:
+            pass
+
+    # 2. 否則依修改時間取最新者
+    candidates.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+    return candidates[0]
 
 
-def extract_og_image(article_url: str) -> str | None:
-    """從新聞來源頁面擷取 og:image 或 twitter:image"""
+def extract_article_images(article_url: str) -> list[str]:
+    """從新聞來源頁面擷取 og:image、twitter:image 以及內文大型新聞照片（依優先順序回傳候選清單）"""
+    found = []
     try:
         resp = requests.get(article_url, headers=HEADERS, timeout=15, allow_redirects=True)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "lxml")
+
+        # 1. Meta tags (og:image / twitter:image)
         for attr, val in [
             ("property", "og:image"),
             ("name", "twitter:image"),
             ("property", "og:image:secure_url"),
         ]:
-            tag = soup.find("meta", attrs={attr: val})
-            if tag and tag.get("content"):
-                return urljoin(resp.url, tag["content"].strip())
+            for tag in soup.find_all("meta", attrs={attr: val}):
+                if tag and tag.get("content"):
+                    u = urljoin(resp.url, tag["content"].strip())
+                    if u not in found:
+                        found.append(u)
+
+        # 2. Fallback: 內文 <img> 標籤（過濾 logo / icon / svg / tracking pixel）
+        for img in soup.select("article img, .article img, .story img, main img, img"):
+            src = img.get("data-src") or img.get("data-original") or img.get("src") or ""
+            src = src.strip()
+            if not src or src.startswith("data:") or src.lower().endswith(".svg"):
+                continue
+            low = src.lower()
+            if any(bad in low for bad in ["logo", "icon", "avatar", "banner", "ads", "pixel", "line_", "fb_"]):
+                continue
+            u = urljoin(resp.url, src)
+            if u not in found:
+                found.append(u)
+            if len(found) >= 5:
+                break
     except Exception as e:
         print(f"   [WARN] 解析新聞頁面失敗 ({article_url}): {e}")
-    return None
+    return found
 
 
 def download_image_as_data_uri(img_url: str, used_hashes: set, referer: str | None = None) -> tuple[str | None, str | None]:
@@ -85,7 +120,7 @@ def download_image_as_data_uri(img_url: str, used_hashes: set, referer: str | No
         resp = requests.get(img_url, headers=req_headers, timeout=18)
         resp.raise_for_status()
         content = resp.content
-        if len(content) < 10_000:  # 過濾小於 10KB 的圖示或防盜連佔位圖
+        if len(content) < 8_000:  # 過濾小於 8KB 的圖示或防盜連佔位圖
             print(f"   [WARN] 圖片過小略過 ({len(content)} bytes): {img_url}")
             return None, None
 
@@ -120,9 +155,11 @@ def fetch_from_c_target(val: str, used_hashes: set) -> tuple[str | None, str | N
     val = val.strip()
     if val.startswith("article:"):
         article_url = val[len("article:"):].strip()
-        og_img = extract_og_image(article_url)
-        if og_img:
-            return download_image_as_data_uri(og_img, used_hashes, referer=article_url)
+        img_candidates = extract_article_images(article_url)
+        for img_url in img_candidates:
+            rel_path, data_uri = download_image_as_data_uri(img_url, used_hashes, referer=article_url)
+            if data_uri:
+                return rel_path, data_uri
     elif val.startswith("http://") or val.startswith("https://"):
         return download_image_as_data_uri(val, used_hashes)
     return None, None
@@ -142,9 +179,8 @@ def search_news_image(query: str, used_hashes: set) -> tuple[str | None, str | N
             if item.find("link") is not None and item.find("link").text
         ]
         for link in links:
-            og_img = extract_og_image(link)
-            if og_img:
-                rel_path, data_uri = download_image_as_data_uri(og_img, used_hashes)
+            for img_url in extract_article_images(link):
+                rel_path, data_uri = download_image_as_data_uri(img_url, used_hashes)
                 if data_uri:
                     return rel_path, data_uri
     except Exception as e:
