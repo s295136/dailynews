@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>2026 全球政經、軍事與台灣股房市重大事件彙整（2026.11–12.20）</title>
+ <style>
+ *, *::before, *::after { box-sizing: border-box; }
+ html, body {
+ margin: 0;
+ padding: 0;
+ width: 100vw;
+ height: 100vh;
+ overflow: hidden;
+ background: #050811;
+ color: #f1f5f9;
+ font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+ user-select: none;
+ -webkit-font-smoothing: antialiased;
+ }
+ #stage {
+ width: 100vw;
+ height: 100vh;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ background: radial-gradient(circle at 50% 45%, #0f172a 0%, #050811 100%);
+ }
+ #deck {
+ width: 1920px;
+ height: 1080px;
+ flex-shrink: 0;
+ position: relative;
+ overflow: hidden;
+ background: linear-gradient(145deg, #0b1222 0%, #0e172a 55%, #090f1d 100%);
+ box-shadow: 0 32px 100px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(148, 163, 184, 0.14);
+ transform-origin: center center;
+ }
+ #deck::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ background-image:
+ linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+ linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+ background-size: 48px 48px;
+ pointer-events: none;
+ z-index: 0;
+ }
+ .slide {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 1920px;
+ height: 1004px;
+ padding: 0;
+ opacity: 0;
+ visibility: hidden;
+ transform: translateX(32px);
+ transition: opacity 0.34s ease, transform 0.34s ease, visibility 0.34s;
+ z-index: 1;
+ overflow: hidden;
+ }
+ .slide.active {
+ opacity: 1;
+ visibility: visible;
+ transform: translateX(0);
+ z-index: 2;
+ }
+ .slide-glow {
+ position: absolute;
+ top: -180px;
+ right: -120px;
+ width: 680px;
+ height: 680px;
+ border-radius: 50%;
+ filter: blur(110px);
+ opacity: 0.16;
+ pointer-events: none;
+ z-index: 0;
+ }
+ .slide-header {
+ position: relative;
+ z-index: 2;
+ height: 112px;
+ padding: 26px 64px 0 64px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+ background: linear-gradient(180deg, rgba(15, 23, 42, 0.65) 0%, rgba(15, 23, 42, 0) 100%);
+ }
+ .header-left {
+ display: flex;
+ align-items: center;
+ gap: 20px;
+ }
+ .topic-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ padding: 8px 18px;
+ border-radius: 999px;
+ font-size: 18px;
+ font-weight: 700;
+ letter-spacing: 0.06em;
+ border: 1px solid currentColor;
+ background: rgba(15, 23, 42, 0.72);
+ flex-shrink: 0;
+ }
+ .slide-title {
+ margin: 0;
+ font-size: 38px;
+ font-weight: 800;
+ letter-spacing: 0.01em;
+ color: #f8fafc;
+ line-height: 1.15;
+ }
+ .date-badge {
+ padding: 9px 18px;
+ border-radius: 10px;
+ background: rgba(30, 41, 59, 0.75);
+ border: 1px solid rgba(148, 163, 184, 0.22);
+ color: #cbd5e1;
+ font-size: 18px;
+ font-weight: 600;
+ letter-spacing: 0.04em;
+ flex-shrink: 0;
+ }
+ .slide-body {
+ position: relative;
+ z-index: 2;
+ height: 892px;
+ padding: 28px 64px 24px 64px;
+ display: grid;
+ grid-template-columns: 984px 772px;
+ gap: 36px;
+ overflow: hidden;
+ }
+ .slide-body.chart-layout {
+ grid-template-columns: 1040px 716px;
+ }
+ .left-col {
+ display: flex;
+ flex-direction: column;
+ gap: 20px;
+ height: 840px;
+ overflow: hidden;
+ }
+ .kpi-row {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 16px;
+ flex-shrink: 0;
+ }
+ .kpi-card {
+ background: rgba(15, 23, 42, 0.78);
+ border: 1px solid rgba(148, 163, 184, 0.16);
+ border-radius: 16px;
+ padding: 16px 20px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ position: relative;
+ overflow: hidden;
+ }
+ .kpi-card::after {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 3px;
+ background: var(--accent, #38bdf8);
+ opacity: 0.85;
+ }
+ .kpi-label {
+ font-size: 16px;
+ color: #94a3b8;
+ font-weight: 600;
+ margin-bottom: 6px;
+ }
+ .kpi-value {
+ font-size: 27px;
+ font-weight: 800;
+ color: #f8fafc;
+ line-height: 1.28;
+ letter-spacing: -0.01em;
+ }
+ .kpi-sub {
+ font-size: 15px;
+ color: #cbd5e1;
+ margin-top: 5px;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .cards-stack {
+ display: flex;
+ flex-direction: column;
+ gap: 16px;
+ flex: 1;
+ min-height: 0;
+ }
+ .fact-card {
+ flex: 1;
+ background: rgba(15, 23, 42, 0.68);
+ border: 1px solid rgba(148, 163, 184, 0.14);
+ border-left: 5px solid var(--accent, #38bdf8);
+ border-radius: 14px;
+ padding: 18px 24px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ gap: 7px;
+ }
+ .fact-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ }
+ .fact-title {
+ font-size: 21px;
+ font-weight: 700;
+ color: #f8fafc;
+ margin: 0;
+ }
+ .fact-tag {
+ font-size: 14px;
+ font-weight: 700;
+ padding: 4px 12px;
+ border-radius: 999px;
+ background: rgba(148, 163, 184, 0.14);
+ color: #cbd5e1;
+ flex-shrink: 0;
+ }
+ .fact-text {
+ margin: 0;
+ font-size: 18px;
+ line-height: 1.5;
+ color: #cbd5e1;
+ }
+ .fact-text strong {
+ color: #f8fafc;
+ font-weight: 700;
+ }
+ .right-col {
+ display: flex;
+ flex-direction: column;
+ gap: 18px;
+ height: 840px;
+ overflow: hidden;
+ }
+ .photo-panel {
+ background: rgba(15, 23, 42, 0.85);
+ border: 1px solid rgba(148, 163, 184, 0.2);
+ border-radius: 18px;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ flex: 1;
+ min-height: 0;
+ }
+ .photo-viewport {
+ position: relative;
+ flex: 1;
+ min-height: 0;
+ background: #060a14;
+ overflow: hidden;
+ cursor: zoom-in;
+ }
+ .photo-viewport img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ display: block;
+ }
+ .zoom-hint {
+ position: absolute;
+ top: 14px;
+ right: 14px;
+ padding: 6px 14px;
+ border-radius: 999px;
+ background: rgba(2, 6, 23, 0.72);
+ border: 1px solid rgba(255, 255, 255, 0.2);
+ color: #e2e8f0;
+ font-size: 15px;
+ font-weight: 600;
+ }
+ .photo-meta {
+ padding: 16px 20px;
+ background: rgba(15, 23, 42, 0.96);
+ border-top: 1px solid rgba(148, 163, 184, 0.14);
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ flex-shrink: 0;
+ }
+ .photo-controls-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ }
+ .photo-tabs {
+ display: inline-flex;
+ gap: 8px;
+ }
+ .photo-tab-btn {
+ border: 1px solid rgba(148, 163, 184, 0.28);
+ background: rgba(30, 41, 59, 0.65);
+ color: #cbd5e1;
+ font-size: 15px;
+ font-weight: 700;
+ padding: 6px 14px;
+ border-radius: 8px;
+ cursor: pointer;
+ }
+ .photo-tab-btn.active {
+ background: var(--accent, #38bdf8);
+ border-color: var(--accent, #38bdf8);
+ color: #06101f;
+ }
+ .photo-source {
+ font-size: 14px;
+ color: #94a3b8;
+ font-weight: 600;
+ }
+ .photo-caption {
+ font-size: 17px;
+ line-height: 1.45;
+ color: #e2e8f0;
+ margin: 0;
+ }
+ .takeaway-box {
+ flex-shrink: 0;
+ background: linear-gradient(135deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.88) 100%);
+ border: 1px solid rgba(148, 163, 184, 0.2);
+ border-radius: 16px;
+ padding: 18px 22px;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .takeaway-label {
+ font-size: 15px;
+ font-weight: 800;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ color: var(--accent, #38bdf8);
+ }
+ .takeaway-text {
+ margin: 0;
+ font-size: 18px;
+ line-height: 1.48;
+ color: #e2e8f0;
+ }
+ .cover-wrap {
+ position: relative;
+ z-index: 2;
+ height: 1004px;
+ padding: 46px 64px 28px 64px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ }
+ .cover-hero {
+ display: flex;
+ align-items: flex-end;
+ justify-content: space-between;
+ gap: 40px;
+ padding-bottom: 24px;
+ border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+ }
+ .cover-eyebrow {
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ font-size: 17px;
+ font-weight: 700;
+ letter-spacing: 0.14em;
+ color: #38bdf8;
+ margin-bottom: 12px;
+ }
+ .cover-eyebrow .dot {
+ width: 10px;
+ height: 10px;
+ border-radius: 50%;
+ background: #38bdf8;
+ box-shadow: 0 0 12px #38bdf8;
+ }
+ .cover-title {
+ margin: 0;
+ font-size: 54px;
+ font-weight: 900;
+ line-height: 1.15;
+ color: #f8fafc;
+ letter-spacing: 0.01em;
+ }
+ .cover-sub {
+ margin: 12px 0 0 0;
+ font-size: 22px;
+ color: #94a3b8;
+ font-weight: 500;
+ }
+ .cover-start-btn {
+ flex-shrink: 0;
+ padding: 18px 34px;
+ border-radius: 14px;
+ border: none;
+ background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+ color: #ffffff;
+ font-size: 22px;
+ font-weight: 800;
+ cursor: pointer;
+ }
+ .cover-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ grid-template-rows: repeat(3, 1fr);
+ gap: 20px;
+ flex: 1;
+ margin-top: 24px;
+ min-height: 0;
+ }
+ .hub-card {
+ position: relative;
+ border-radius: 16px;
+ overflow: hidden;
+ border: 1px solid rgba(148, 163, 184, 0.2);
+ background: #0f172a;
+ cursor: pointer;
+ display: flex;
+ align-items: flex-end;
+ }
+ .hub-card img {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ opacity: 0.48;
+ }
+ .hub-card::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(180deg, rgba(11, 18, 34, 0.15) 0%, rgba(11, 18, 34, 0.88) 72%, rgba(11, 18, 34, 0.96) 100%);
+ }
+ .hub-card-content {
+ position: relative;
+ z-index: 2;
+ padding: 18px 22px;
+ width: 100%;
+ }
+ .hub-num {
+ display: inline-block;
+ font-size: 14px;
+ font-weight: 800;
+ padding: 3px 10px;
+ border-radius: 6px;
+ background: var(--accent, #38bdf8);
+ color: #06101f;
+ }
+ .hub-title {
+ margin: 0 0 5px 0;
+ font-size: 24px;
+ font-weight: 800;
+ color: #f8fafc;
+ }
+ .hub-desc {
+ margin: 0;
+ font-size: 16px;
+ color: #cbd5e1;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .chart-box {
+ background: rgba(15, 23, 42, 0.78);
+ border: 1px solid rgba(148, 163, 184, 0.18);
+ border-radius: 18px;
+ padding: 22px 26px;
+ display: flex;
+ flex-direction: column;
+ height: 840px;
+ }
+ .chart-header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ margin-bottom: 18px;
+ padding-bottom: 14px;
+ border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+ }
+ .chart-title { font-size: 24px; font-weight: 800; color: #f8fafc; margin: 0; }
+ .chart-sub { font-size: 15px; color: #94a3b8; margin: 4px 0 0 0; }
+ .dataset-switch {
+ display: inline-flex;
+ background: rgba(2, 6, 23, 0.65);
+ border: 1px solid rgba(148, 163, 184, 0.22);
+ border-radius: 10px;
+ padding: 4px;
+ gap: 4px;
+ }
+ .ds-btn {
+ border: none;
+ background: transparent;
+ color: #94a3b8;
+ padding: 8px 16px;
+ border-radius: 7px;
+ font-size: 15px;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .ds-btn.active { background: #0ea5e9; color: #06101f; }
+ .bar-list { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+ .bar-row {
+ display: grid;
+ grid-template-columns: 44px 160px 1fr 140px;
+ align-items: center;
+ gap: 14px;
+ padding: 8px 12px;
+ border-radius: 10px;
+ background: rgba(30, 41, 59, 0.35);
+ border: 1px solid transparent;
+ }
+ .bar-row.is-taiwan {
+ background: rgba(16, 185, 129, 0.16);
+ border-color: rgba(52, 211, 153, 0.55);
+ }
+ .bar-rank { font-size: 20px; font-weight: 800; color: #94a3b8; text-align: center; }
+ .bar-row.is-taiwan .bar-rank { color: #34d399; }
+ .bar-country { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+ .bar-row.is-taiwan .bar-country { color: #6ee7b7; font-weight: 800; }
+ .bar-track { height: 26px; background: rgba(2, 6, 23, 0.6); border-radius: 999px; overflow: hidden; }
+ .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%); }
+ .bar-row.is-us .bar-fill { background: linear-gradient(90deg, #4f46e5 0%, #818cf8 100%); }
+ .bar-row.is-taiwan .bar-fill { background: linear-gradient(90deg, #059669 0%, #34d399 100%); }
+ .bar-val { font-size: 20px; font-weight: 800; color: #f8fafc; text-align: right; }
+ .bar-row.is-taiwan .bar-val { color: #6ee7b7; }
+ .chart-footnote { margin-top: 12px; font-size: 14px; color: #94a3b8; display: flex; justify-content: space-between; }
+ #nav-dock {
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ width: 1920px;
+ height: 76px;
+ padding: 0 64px;
+ background: rgba(7, 11, 22, 0.92);
+ border-top: 1px solid rgba(148, 163, 184, 0.16);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ z-index: 20;
+ }
+ .dock-left { display: flex; align-items: center; gap: 16px; color: #94a3b8; font-size: 16px; font-weight: 600; }
+ .dock-kbd {
+ padding: 3px 9px;
+ border-radius: 6px;
+ background: rgba(30, 41, 59, 0.85);
+ border: 1px solid rgba(148, 163, 184, 0.25);
+ color: #cbd5e1;
+ font-size: 14px;
+ font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+ }
+ .dock-dots { display: flex; align-items: center; gap: 10px; }
+ .dot-btn {
+ width: 34px;
+ height: 10px;
+ border-radius: 999px;
+ border: none;
+ background: rgba(148, 163, 184, 0.25);
+ cursor: pointer;
+ }
+ .dot-btn.active { width: 58px; background: #38bdf8; }
+ .dock-right { display: flex; align-items: center; gap: 12px; }
+ .nav-btn {
+ height: 44px;
+ padding: 0 18px;
+ border-radius: 10px;
+ border: 1px solid rgba(148, 163, 184, 0.24);
+ background: rgba(30, 41, 59, 0.75);
+ color: #e2e8f0;
+ font-size: 16px;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .slide-counter { min-width: 82px; text-align: center; font-size: 18px; font-weight: 800; color: #f8fafc; }
+ #progress-bar {
+ position: absolute;
+ bottom: 76px;
+ left: 0;
+ height: 3px;
+ background: linear-gradient(90deg, #0ea5e9, #38bdf8, #818cf8);
+ z-index: 21;
+ }
+ #lightbox, #overview-modal {
+ position: absolute;
+ inset: 0;
+ background: rgba(2, 6, 23, 0.94);
+ z-index: 50;
+ display: none;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 48px 72px;
+ }
+ #lightbox.open, #overview-modal.open { display: flex; }
+ #lightbox img { max-width: 1640px; max-height: 820px; border-radius: 14px; object-fit: contain; }
+ .lb-footer { display: flex; justify-content: space-between; width: 100%; max-width: 1640px; margin-top: 16px; }
+ .lb-close { padding: 10px 22px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.85); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
+ .ov-header { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 24px; }
+ .ov-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 20px; width: 100%; flex: 1; }
+ .ov-card { background: rgba(15, 23, 42, 0.85); border: 2px solid rgba(148, 163, 184, 0.2); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+ .ov-thumb { height: 240px; background: #0b1222; }
+ .ov-thumb img { width: 100%; height: 100%; object-fit: cover; }
+ .ov-info { padding: 14px 18px; }
+ .ov-num { font-size: 14px; font-weight: 800; color: #38bdf8; }
+ .ov-title { font-size: 20px; font-weight: 800; color: #f8fafc; }
+ .today-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 3px 10px;
+ border-radius: 999px;
+ font-size: 13px;
+ font-weight: 800;
+ background: rgba(16, 185, 129, 0.18);
+ border: 1px solid rgba(52, 211, 153, 0.6);
+ color: #6ee7b7;
+ flex-shrink: 0;
+ }
+ .hub-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+ .fact-badges { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ </style>
+</head>
+<body>
+ <div id="stage">
+ <div id="deck">
+
+ <!-- SLIDE 0: COVER -->
+ <section class="slide active" data-slide="0" data-title="總覽封面">
+ <div class="slide-glow" style="background: #0ea5e9; top: -220px; right: 120px;"></div>
+ <div class="cover-wrap">
+ <div class="cover-hero">
+ <div>
+ <div class="cover-eyebrow"><span class="dot"></span>GLOBAL &amp; TAIWAN INTELLIGENCE BRIEFING · 2026</div>
+ <h1 class="cover-title">全球政經、軍事與台灣股房市重大事件彙整</h1>
+ <p class="cover-sub">彙整期間：2026 年 11 月 1 日 — 12 月 20 日 ｜ 九大關鍵議題實景新聞簡報（點擊卡片直達章節）</p>
+ </div>
+ <button class="cover-start-btn" onclick="goToSlide(1)">開始瀏覽簡報 →</button>
+ </div>
+ <div class="cover-grid">
+ <div class="hub-card" style="--accent:#f43f5e;" onclick="goToSlide(1)">
+ <img data-img="IMG_IRAN_1" src="" alt="美伊衝突" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">01 地緣衝突</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">美伊衝突進展</h3>
+ <p class="hub-desc">荷姆茲海峽 4 油輪觸雷起火；以新總理下週二晤川普；美反戰聲浪升</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#38bdf8;" onclick="goToSlide(2)">
+ <img data-img="IMG_FED_1" src="" alt="美國經濟與聯準會" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">02 總體經濟</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">美國經濟與聯準會（Fed）</h3>
+ <p class="hub-desc">華許決心續升息抗通膨、1月升息機率 80%；標普收復 7,301 點</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#f59e0b;" onclick="goToSlide(3)">
+ <img data-img="IMG_USCN_1" src="" alt="美中關係" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">03 大國博弈</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">美中關係與衝突事件</h3>
+ <p class="hub-desc">美駁中方川習會涉台聲明「不準確」；川普延長中國介選調查至明年</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#ef4444;" onclick="goToSlide(4)">
+ <img data-img="IMG_UKR_1" src="" alt="俄烏戰爭" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">04 歐洲戰局</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">俄羅斯、烏克蘭戰爭進展</h3>
+ <p class="hub-desc">12/20 烏無人機與飛彈再襲克里米亞大橋致鐵路二度中斷；歲末三段停火</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#14b8a6;" onclick="goToSlide(5)">
+ <img data-img="IMG_ASIA_1" src="" alt="美國在亞洲軍事部署" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">05 印太安全</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">美國在亞洲的軍事部署</h3>
+ <p class="hub-desc">日新版安保防衛費增至 66.3 兆引抗議；美韓峰會川普以駐軍施壓逆差</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#22c55e;" onclick="goToSlide(6)">
+ <img data-img="IMG_TWARMS_1" src="" alt="美國對台軍售" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">06 國防軍購</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">美國對台軍售與交貨進度</h3>
+ <p class="hub-desc">第 3 批先頭 3 架 F-16C Block 70 抵台東（累計 8 架）；眾院過豪豬法案</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#818cf8;" onclick="goToSlide(7)">
+ <img data-img="IMG_GLOBAL_1" src="" alt="全球股市市值前10大" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">07 資本市場</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">全球股市市值前 10 大國家</h3>
+ <p class="hub-desc">MarketCapWatch 台灣 4.10 兆美元居第 7；台積電 1.66 兆美元居第 10</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#fb923c;" onclick="goToSlide(8)">
+ <img data-img="IMG_TWSTK_1" src="" alt="台灣股市重大事件" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">08 台灣股市</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">台灣股市重大事件</h3>
+ <p class="hub-desc">週五收 38,437.38 點（週漲 1,623 點）、台積電 2,125 元、外資買 207 億</p>
+ </div>
+ </div>
+ <div class="hub-card" style="--accent:#a78bfa;" onclick="goToSlide(9)">
+ <img data-img="IMG_HOUSE_1" src="" alt="台灣房地產重大事件" />
+ <div class="hub-card-content">
+ <div class="hub-top-row"><span class="hub-num">09 台灣房市</span><span class="today-badge">今日更新</span></div>
+ <h3 class="hub-title">台灣房地產重大事件</h3>
+ <p class="hub-desc">央行升息半碼卻鬆綁第 2 戶限貸；房仲喊別卡貸、學者批放火又救火</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 1 -->
+ <section class="slide" data-slide="1" data-title="01 美伊衝突進展" style="--accent:#f43f5e;">
+ <div class="slide-glow" style="background: #f43f5e;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#fb7185;">01 / 09 · 中東戰局</span>
+ <h2 class="slide-title">美伊衝突進展：荷姆茲海峽四油輪觸雷起火、以新總理下週會川普</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">12/19–20 荷姆茲海峽急情</span>
+ <span class="kpi-value">4 艘油輪觸雷起火</span>
+ <span class="kpi-sub">美增伊石化制裁；盧比歐稱未更接近終戰</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/20 以色列外交與內政</span>
+ <span class="kpi-value">艾森科特下週二會川普</span>
+ <span class="kpi-sub">納坦雅胡號召推翻新政府，警民衝突 29 警傷</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/20 美伊內部政治動向</span>
+ <span class="kpi-value">伊批准新油長穩產能</span>
+ <span class="kpi-sub">范斯遭嗆「結束戰爭」；民主黨推 100h 停戰案</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 荷姆茲海峽 4 艘油輪傳觸雷爆炸起火，盧比歐稱美伊距終戰未更近</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">路透 / 半島電視台 12/19–20</span></div>
+ </div>
+ <p class="fact-text">伊朗革命衛隊海軍 <strong>12/19</strong> 通報荷姆茲海峽自清晨起共有 <strong>4 艘油輪</strong>因違規觸雷爆炸起火，伊朗最高軍事指揮官警告若戰事重啟美軍將面臨「更大風險」；美國務院 12/18 再祭伊朗石油貿易新制裁，國務卿<strong>盧比歐 12/20</strong> 表示海峽運油大幅恢復，但美方並未更接近結束對伊戰事。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/20 以總理艾森科特下週二赴海湖莊園談伊朗，納坦雅胡號召倒閣爆警民衝突</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">鉅亨網 / 上報 12/20</span></div>
+ </div>
+ <p class="fact-text">以色列新任總理<strong>艾森科特</strong>預定 <strong>12/22（週二）</strong>閃電訪問佛州海湖莊園會晤川普，聚焦摧毀伊朗高濃縮鈾及必要時擴大軍事打擊、加薩與敘黎安全；與此同時，前總理<strong>納坦雅胡</strong>轉任反對派後公開號召推翻新政府，特拉維夫 19 日晚爆發大規模示威衝突，造成 29 名員警受傷、逾 20 人被捕。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/20 伊朗國會批准新油長拚復產八成，美反戰抗議聲浪延燒至國會與副總統</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">IRNA / 鉅亨網 12/20</span></div>
+ </div>
+ <p class="fact-text">面對美軍海上封鎖，伊朗今年首 8 個月鐵路貨運進口暴增 <strong>332%</strong>，國會 <strong>12/20</strong> 批准博瓦德（Hamid Bovard）出任石油部長並稱 48 小時內恢復逾 80% 戰損產能；美國國內反戰壓力亦升溫，副總統范斯在鳳凰城集會遭抗議者高喊「結束戰爭」，美民主黨則公布新國會「100 小時議程」擬終止伊朗戰事。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="iran">
+ <div class="photo-viewport" onclick="openLightbox('iran')">
+ <img id="img-iran" data-img="IMG_IRAN_1" src="" alt="荷姆茲海峽油輪爆炸與美伊局勢" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('iran', 0, this)">荷姆茲海峽油輪觸雷</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('iran', 1, this)">以政局衝突與美以會談</button>
+ </div>
+ <span class="photo-source" id="src-iran">來源：路透 / 半島電視台 (2026/12/20)</span>
+ </div>
+ <p class="photo-caption" id="cap-iran">12 月 19 至 20 日伊朗通報荷姆茲海峽共 4 艘油輪觸雷起火，美國務卿盧比歐指出雖運油恢復但距離結束美伊戰事仍遠。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">美伊第 296 天衝突在海峽油輪遇襲與以色列政局動盪下持續承壓；艾森科特下週二會晤川普將定調新年是否擴大軍事行動，而美國民主黨新國會「100 小時停戰議程」正放大華府內部牽制。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 2 -->
+ <section class="slide" data-slide="2" data-title="02 美國經濟與聯準會" style="--accent:#38bdf8;">
+ <div class="slide-glow" style="background: #38bdf8;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#38bdf8;">02 / 09 · 美國總經</span>
+ <h2 class="slide-title">美國經濟與聯準會：華許決心續升息抗通膨、標普四巫日收復 7,301</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">12/18 美股四巫日收盤</span>
+ <span class="kpi-value">標普 7,301.33（+1.46%）</span>
+ <span class="kpi-sub">那指 24,888(+1.92%)；道瓊 49,574.63(+1.2%)</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">聯準會利率與市場定價</span>
+ <span class="kpi-value">4.00%–4.25%（1月 80%升）</span>
+ <span class="kpi-sub">18 名官員僅 1 人估明年降；10Y 美債 4.99%</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">高盛 2027 經濟與衰退評估</span>
+ <span class="kpi-value">GDP 2% ／ 衰退率 20%</span>
+ <span class="kpi-sub">警告若 AI 投資急凍美股恐回檔 25%</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 華許決心續升息對抗通膨引華爾街震撼，四巫日美股科技反彈收紅</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">經濟日報 / AP 12/18–20</span></div>
+ </div>
+ <p class="fact-text">Fed 主席<strong>華許（Kevin Warsh）</strong>及決策官員近期接連釋出對抗通膨不手軟訊號，強調不會因股市波動而妥協（經濟日報 12/19）；不過受費半前兩日暴漲 15.2% 帶動，美東 <strong>12/18</strong> 四巫日美股全面續揚，標普 500 漲 104.73 點收 <strong>7,301.33 點</strong>、道瓊漲 600.84 點收 <strong>49,574.63 點</strong>、那指漲 1.92% 收 24,888 點。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19 威廉斯稱 AI 需求推升中性利率仍須續升，明年 1 月再升息機率達 80%</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">鉅亨網 / Fed 12/18–19</span></div>
+ </div>
+ <p class="fact-text">Fed 12/9 升息 1 碼至 <strong>4.00%–4.25%</strong> 後，18 名官員僅 1 人預估明年降息；紐約 Fed 總裁<strong>威廉斯 12/19</strong> 表示 AI 需求先行但供給未跟上、通膨風險偏上行且利率還得再升，利率期貨對明年 1 月再升息定價機率已達 <strong>80%</strong>，10 年期美債殖利率升抵 <strong>4.99%</strong> 關口。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">高盛警告「Fed 看跌選擇權」失靈：2027 Q4 GDP 估降為 2%，衰退機率升至 20%</h3>
+ <div class="fact-badges"><span class="fact-tag">鉅亨網 / 高盛報告 12/18</span></div>
+ </div>
+ <p class="fact-text">高盛年終報告直言在通膨實質降溫（估最快 2027 春季）前，投資人不宜期待 Fed 為救股市而降息，將美國 2027 年 Q4 GDP 成長預測下修至 <strong>2%</strong>、未來 12 個月經濟衰退機率上調至 <strong>20%</strong>，並測算若 AI 資本支出急凍，美股整體恐面臨高達 <strong>25%</strong> 的回檔風險。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="fed">
+ <div class="photo-viewport" onclick="openLightbox('fed')">
+ <img id="img-fed" data-img="IMG_FED_1" src="" alt="華爾街股市與聯準會利率決策" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('fed', 0, this)">華爾街四巫日反彈</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('fed', 1, this)">華許鷹派抗通膨路徑</button>
+ </div>
+ <span class="photo-source" id="src-fed">來源：AP / 經濟日報 / 鉅亨網 (2026/12/19–20)</span>
+ </div>
+ <p class="photo-caption" id="cap-fed">12 月 18 日四巫日標普 500 收復 7,301 點，但聯準會主席華許與威廉斯展現堅決抗通膨立場，市場對 1 月再升息定價高達 80%。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">「Fed 看跌選擇權」暫時失效，聯準會把壓抑通膨擺在股市之上，川普雖對華許升息表態失望，但明年 1 月再升息機率已達八成，AI 投資回報與高利率正形成雙重考驗。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 3 -->
+ <section class="slide" data-slide="3" data-title="03 美中關係與衝突" style="--accent:#f59e0b;">
+ <div class="slide-glow" style="background: #f59e0b;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#fbbf24;">03 / 09 · 大國博弈</span>
+ <h2 class="slide-title">美中關係｜美駁中方川習會涉台聲明、川普延長中國介選調查至明年</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">12/18–19 川習會外交交鋒</span>
+ <span class="kpi-value">美稱中方聲明不準確</span>
+ <span class="kpi-sub">川普重申晚宴幾乎沒談台灣；美對台政策未變</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/19 白宮專案小組延長</span>
+ <span class="kpi-value">續查中國介選至 1/28</span>
+ <span class="kpi-sub">川普稱獲極敏感文件，預告數週內解密公布</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">科技出口與半導體戰線</span>
+ <span class="kpi-value">AI 晶片出口政策未鬆</span>
+ <span class="kpi-sub">美再列 47 實體清單（含中企及台企長頴）</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 川普重申晚宴「幾乎沒談台灣」，美國務院批中方聲明「不準確」</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">上報 / 美聯社 / 風傳媒 12/19–20</span></div>
+ </div>
+ <p class="fact-text">針對 12/15 邁阿密「川習四會」後中國官媒與外交部宣稱美方「不支持台灣領導人想法與舉動」，川普繼 16 日後於 <strong>12/18–19</strong> 再度公開重申兩人幾乎完全沒談台灣；美國務院亦指中方說法「並不準確」，強調對台政策及晶片出口管制未變，學者 <strong>12/20</strong> 則點出美中僵局難破。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19 川普下令延長「中國介選調查」至 2027/1/28，稱白宮查獲極敏感文件</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">路透 / 世界日報 12/19</span></div>
+ </div>
+ <p class="fact-text">川習會才落幕數日，川普 <strong>12/19</strong> 宣布將調查中國是否干預 2020 年美國大選的「白宮政府透明度專案小組」任務期限自年底延長至 <strong>2027 年 1 月 28 日</strong>，稱該小組查獲「極為敏感、必須公諸於世」的文件，白宮法律團隊將在假期間加速解密並於數週內對外公布。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 美增出口管制實體清單劍指 AI 晶片，川普「台灣晶片中國製造說」惹議</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">中央社 / 世界日報 12/19–20</span></div>
+ </div>
+ <p class="fact-text">雖習近平稱美願出口更多算力晶片，但美方官員隨即澄清遠端算力管制與出口政策不變，且美國商務部 <strong>BIS</strong> 再將 47 個實體（含 12 家中企、3 家日企及台企長頴）列入出口管制清單；此外，川普日前將台灣製造晶片等同中國製造的談話於 <strong>12/20</strong> 持續引發國際智庫關注。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="uscn">
+ <div class="photo-viewport" onclick="openLightbox('uscn')">
+ <img id="img-uscn" data-img="IMG_USCN_1" src="" alt="美中川習四會後續外交與晶片交鋒" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('uscn', 0, this)">川習會後聲明交鋒</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('uscn', 1, this)">中國介選與 AI 管制</button>
+ </div>
+ <span class="photo-source" id="src-uscn">來源：上報 / 路透 / 中央社 (2026/12/19–20)</span>
+ </div>
+ <p class="photo-caption" id="cap-uscn">邁阿密川習會後美中各說各話，美國務院澄清中方涉台表述不準確，白宮並於 12 月 19 日延長中國介選調查專案小組至明年 1 月底。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">邁阿密川習晚宴未能打破美中結構性互信赤字：會後數日內雙方即在涉台表述、AI 晶片出口政策及中國介選調查上接連交鋒，2027 年 1 月關稅休兵續約前景仍偏短期控管。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 4 -->
+ <section class="slide" data-slide="4" data-title="04 俄烏戰爭進展" style="--accent:#ef4444;">
+ <div class="slide-glow" style="background: #ef4444;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#f87171;">04 / 09 · 歐洲戰場</span>
+ <h2 class="slide-title">俄烏戰爭進展：12/20 烏無人機與飛彈再襲克里米亞大橋致鐵路二度中斷</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">12/20 克里米亞大橋遇襲</span>
+ <span class="kpi-value">48 小時內二度中斷</span>
+ <span class="kpi-sub">俄稱攔 200–300 架無人機與海王星飛彈</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/19–20 前線戰損與打擊</span>
+ <span class="kpi-value">伊利斯基煉油廠起火</span>
+ <span class="kpi-sub">烏通報俄單日損 1,867 兵與 1,352 無人機</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">歲末停火與人道現況</span>
+ <span class="kpi-value">12/24 起三段各 3 天停火</span>
+ <span class="kpi-sub">美俄斡旋受挫；傳俄遣獲釋戰俘重返前線</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/20 烏軍大舉空襲克里米亞大橋，鐵路交通兩天內二度被迫中斷</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">法新社 / 聯合早報 / 中央社 12/20</span></div>
+ </div>
+ <p class="fact-text">克里米亞俄方官員阿克肖諾夫 <strong>12/20</strong> 通報，烏軍再度出動估計 <strong>200 至 300 架</strong>無人機並夾帶「海王星」反艦飛彈襲擊克里米亞大橋，導致繼 12/18 遇襲後鐵路交通在兩天內二度中斷；自 11 月公路橋主跨遭襲坍塌以來，該橋僅剩鐵路維持通行。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 烏遠程打擊俄南部伊利斯基煉油廠，俄單日折損 1,867 兵及逾千無人機</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">ISW / 烏國防部 / United24 12/20</span></div>
+ </div>
+ <p class="fact-text">烏克蘭總參謀部證實 18 日晚至 <strong>12/19</strong> 成功打擊俄南部最大燃料供應基地之一的伊利斯基（Ilsky）煉油廠並引發大火，ISW 評估烏軍中程打擊已嚴重削弱俄軍後勤線；烏國防部 <strong>12/20</strong> 亦通報過去 24 小時俄軍損失 <strong>1,867 人</strong>、<strong>1,352 架</strong>無人機及 53 套火砲系統。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/24 起三段各 3 天停火倒數，媒體 12/20 揭俄將獲釋戰俘送回前線逾 400 死失蹤</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">聯合早報 / United24 12/20</span></div>
+ </div>
+ <p class="fact-text">儘管美國主導的終戰談判近期受挫，俄烏雙方仍同意於耶誕（<strong>12/24–26</strong>）、跨年（12/31–1/2）及東正教耶誕（1/6–8）實施三輪各 3 天停火；繼 12/15–16 白俄換俘後，烏媒 <strong>12/20</strong> 引述調查指出俄方將部分獲釋戰俘重新投入戰場，其中逾 400 人已陣亡或失蹤。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="ukraine">
+ <div class="photo-viewport" onclick="openLightbox('ukraine')">
+ <img id="img-ukraine" data-img="IMG_UKR_1" src="" alt="克里米亞大橋遇襲與俄烏遠程無人機戰" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('ukraine', 0, this)">12/20 克里米亞大橋遇襲</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('ukraine', 1, this)">煉油廠打擊與三段停火</button>
+ </div>
+ <span class="photo-source" id="src-ukraine">來源：法新社 / 聯合早報 / ISW (2026/12/20)</span>
+ </div>
+ <p class="photo-caption" id="cap-ukraine">12 月 20 日烏軍發動數百架無人機與飛彈再度襲擊克里米亞大橋，導致鐵路運輸 48 小時內二度停擺，雙方停火前夕遠程攻防持續升溫。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">距離 12/24 首輪耶誕停火僅剩 4 天，但俄烏雙方仍加緊以無人機與飛彈互擊克里米亞大橋、煉油廠與能源電網，意圖在節慶停火窗口前最大化戰場籌碼。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 5 -->
+ <section class="slide" data-slide="5" data-title="05 美國在亞洲軍事部署" style="--accent:#14b8a6;">
+ <div class="slide-glow" style="background: #14b8a6;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#2dd4bf;">05 / 09 · 印太安全</span>
+ <h2 class="slide-title">美國在亞洲軍事部署：日本軍費增至 66 兆、美韓商駐軍與核潛艦</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">12/18–20 日本新版安保三文件</span>
+ <span class="kpi-value">5 年防衛費 66.3 兆日圓</span>
+ <span class="kpi-sub">增現行 1.5 倍並研議核潛艦；12/19 全日抗議</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/18–20 美韓海湖莊園峰會</span>
+ <span class="kpi-value">重啟協商＋駐軍施壓</span>
+ <span class="kpi-sub">促年付 30 億美元駐軍費，加速核潛艦合作</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/16 朝鮮半島導彈警戒</span>
+ <span class="kpi-value">北韓年第 21 次試射</span>
+ <span class="kpi-sub">印太司令部密切監控；川普稱明年擬晤金正恩</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 日本拍板新版「安保三文件」防衛費暴增至 66.3 兆，全國現反軍擴示威</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">中央社 / 風傳媒 12/18–20</span></div>
+ </div>
+ <p class="fact-text">高市早苗內閣 <strong>12/18</strong> 通過新版安保三文件，將未來 5 年防衛費提高 1.5 倍至約 <strong>66.3 兆日圓</strong>並明載 2027 年度內決定是否引進核動力潛艦；北京隨即提出嚴正交涉，隔日（<strong>12/19–20</strong> 報導）東京國會前聚集約 5 萬人、全日本逾 418 處出現反對大軍擴示威。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 美韓峰會落幕：川普以撤軍施壓貿易與軍費，雙方同意推進核動力潛艦</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">Korea JoongAng Daily / PBS 12/19–20</span></div>
+ </div>
+ <p class="fact-text">川普 12/18 在海湖莊園會晤南韓總統<strong>李在明</strong>，公開抱怨美韓貿易逆差並要求恢復每年 <strong>30 億美元</strong>駐韓美軍分攤費，否則「可能撤軍」；不過據韓方 <strong>12/20</strong> 公布成果，兩國仍同意重啟停擺半年的安全磋商、推進韓方核動力潛艦與造船合作，並續推戰時指揮權（OPCON）移交。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/16 美印太司令部確認北韓射彈入黃海，川普釋出明年可能再會金正恩訊號</h3>
+ <div class="fact-badges"><span class="fact-tag">USINDOPACOM / 衛報 12/16–19</span></div>
+ </div>
+ <p class="fact-text">美印太司令部（USINDOPACOM）<strong>12/16</strong> 證實北韓朝黃海發射多枚近程彈道飛彈（年度第 21 次試射），美日韓隨即展開情資協調並重申第一島鏈嚇阻承諾；川普於美韓峰會受訪時則表示若北韓有意願，他計畫明年與金正恩再度會晤。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="asia">
+ <div class="photo-viewport" onclick="openLightbox('asia')">
+ <img id="img-asia" data-img="IMG_ASIA_1" src="" alt="日本安保三文件修訂與美韓印太安全合作" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('asia', 0, this)">日安保三文件與抗議</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('asia', 1, this)">美韓峰會與駐軍施壓</button>
+ </div>
+ <span class="photo-source" id="src-asia">來源：中央社 / Korea JoongAng Daily (2026/12/20)</span>
+ </div>
+ <p class="photo-caption" id="cap-asia">日本內閣通過新版安保三文件規劃 5 年 66.3 兆日圓防衛費並研議核潛艦，隔日引發東京國會前大規模示威；美韓峰會則在貿易與駐軍費摩擦下仍同意推進核潛艦合作。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">川普政府一面要求韓日等印太盟友承擔更高比例的防衛與核潛艦責任，並以駐軍成本作為貿易談判槓桿；日本擴大防衛投資與南韓加速自主防務已成 2027 年印太部署主旋律。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 6 -->
+ <section class="slide" data-slide="6" data-title="06 美國對台軍售與交貨" style="--accent:#22c55e;">
+ <div class="slide-glow" style="background: #22c55e;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#4ade80;">06 / 09 · 國防軍購</span>
+ <h2 class="slide-title">美國對台軍售與交貨：第 3 批 3 架 F-16C Block 70 抵台、眾院過豪豬法案</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">12/18 新機交運最新進度</span>
+ <span class="kpi-value">第 3 批 3 架抵台東</span>
+ <span class="kpi-sub">F-16C Block 70 累計交機 8/66 架（6724等）</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/16 美國會立法加速</span>
+ <span class="kpi-value">眾院通過《豪豬法案》</span>
+ <span class="kpi-sub">兩院過關促予「北約＋」待遇；積壓逾 300 億</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">140 億軍售與陸軍戰力</span>
+ <span class="kpi-value">140 億美元仍待白宮</span>
+ <span class="kpi-sub">584 旅 M1A2T 拚 2027 Q2 成軍全戰力</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/18–20 第 3 批先頭 3 架全新 F-16C Block 70 飛抵台東志航，累計已交 8 架</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">中央社 / Focus Taiwan / 世紀新聞 12/18–20</span></div>
+ </div>
+ <p class="fact-text">我國對美採購 66 架全新製造的 <strong>F-16C/D Block 70</strong> 戰機迎來新里程碑，第 3 批先頭 <strong>3 架</strong>單座 <strong>F-16C Block 70</strong>（機號 <strong>6724、6726、6736</strong>）於 12/18 上午飛抵台東志航基地，累計交付達 <strong>8 架</strong>；空軍表示其餘 3 架（含首架雙座 F-16D Block 70）將配合美方支援安排陸續返台。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/16 美國眾議院通過《豪豬法案》，兩院完法促加速對台軍售與第三方轉讓審查</h3>
+ <div class="fact-badges"><span class="fact-tag">VOA / 公視 / 央廣 12/17–18</span></div>
+ </div>
+ <p class="fact-text">繼參議院之後，美國眾議院 <strong>12/16</strong> 通過《豪豬法案》（PORCUPINE Act），要求國務院在生效後 90 天內評估將台灣納入「北約＋」待遇，使北約及日澳韓紐以等國向台灣轉讓美製軍備可在 15 至 30 天內加速審批，並已送交白宮待川普簽署；FAPA 指出至 11 月美對台軍售積壓仍逾 <strong>300 億美元</strong>。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/19–20 140 億軍售川習會後仍待白宮放行；584 旅 M1A2T 拚明年 Q2 全戰力</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">中央社 / 上報 12/19–20</span></div>
+ </div>
+ <p class="fact-text">今年 1 月獲美國國會非正式放行的 <strong>140 億美元</strong>對台新軍售案自 5 月起遭白宮暫緩通知至今，川習四會後仍無放行時間表，跨黨派議員與 FAPA 持續敦促政府落實對台軍售；陸軍方面，中央社 <strong>12/20</strong> 報導 584 旅新接裝的 <strong>M1A2T</strong> 戰車將實施旅級實彈測考，力拚 2027 年第 2 季達全戰力。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="twarms">
+ <div class="photo-viewport" onclick="openLightbox('twarms')">
+ <img id="img-twarms" data-img="IMG_TWARMS_1" src="" alt="台灣新購 F-16C/D Block 70 戰機飛抵台東志航基地" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('twarms', 0, this)">F-16C Block 70 抵台</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('twarms', 1, this)">豪豬法案與 M1A2T 戰備</button>
+ </div>
+ <span class="photo-source" id="src-twarms">來源：中央社 / VOA / 世紀新聞 (2026/12/20)</span>
+ </div>
+ <p class="photo-caption" id="cap-twarms">第 3 批先頭 3 架全新製造 F-16C Block 70 戰機（6724、6726、6736）飛抵台東志航基地，累計交付達 8 架，同時美國會兩院已通過《豪豬法案》促加速軍售審批。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">F-16C/D Block 70 新機交付與 M1A2T 實彈整訓正加速落地，且美國會通過《豪豬法案》展現跨黨派挺台立法動能；然而白宮何時解凍 140 億美元新軍售案仍是觀察川習會後美對台政策走向的試金石。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 7 -->
+ <section class="slide" data-slide="7" data-title="07 全球股市市值前10大" style="--accent:#818cf8;">
+ <div class="slide-glow" style="background: #818cf8;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#a5b4fc;">07 / 09 · 資本市場</span>
+ <h2 class="slide-title">全球股市市值前 10 大國家：台灣重返 4.10 兆美元穩居第 7</h2>
+ </div>
+ <div class="date-badge">2026 年 12 月 20 日</div>
+ </header>
+ <div class="slide-body chart-layout">
+ <div class="chart-box">
+ <div class="chart-header">
+ <div>
+ <h3 class="chart-title" id="mc-title">全球股票市場總市值前 10 大（兆美元）</h3>
+ <p class="chart-sub" id="mc-sub">主統計口徑：MarketCapWatch（台灣 4.10 兆美元／2,388 家，位居全球第 7）</p>
+ </div>
+ <div class="dataset-switch">
+ <button class="ds-btn active" id="btn-mcw" onclick="renderMarketCap('mcw')">MarketCapWatch（主）</button>
+ <button class="ds-btn" id="btn-cmc" onclick="renderMarketCap('cmc')">CompaniesMarketCap</button>
+ </div>
+ </div>
+ <div class="bar-list" id="bar-list"></div>
+ <div class="chart-footnote">
+ <span>* 以 MarketCapWatch 統計為主（#1 美國 79.03 兆、#6 加拿大 4.17 兆、#7 台灣 4.10 兆、#8 南韓 3.41 兆）；右上角可切換對照口徑</span>
+ <span>#11 🇩🇪 德國（2.77 兆）｜#12 🇸🇦 沙烏地（2.44 兆）</span>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="global" style="flex: 0 0 430px;">
+ <div class="photo-viewport" onclick="openLightbox('global')">
+ <img id="img-global" data-img="IMG_GLOBAL_1" src="" alt="全球股市市值前十大國家排行" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <span style="font-size:15px;font-weight:700;color:#a5b4fc;">MarketCapWatch 排行重點</span>
+ <span class="photo-source" id="src-global">來源：MarketCapWatch（主）/ CompaniesMarketCap (12/20)</span>
+ </div>
+ <p class="photo-caption" id="cap-global">依 12/20 MarketCapWatch 榜單，台灣市值回升至 4.10 兆美元（2,388 家）穩居全球第 7，僅落後第 6 名加拿大 4.17 兆美元 0.07 兆，領先第 8 名南韓 3.41 兆約 0.69 兆。</p>
+ </div>
+ </div>
+ <div class="cards-stack" style="gap: 14px;">
+ <div class="fact-card" style="padding: 14px 20px;">
+ <div class="fact-head">
+ <h3 class="fact-title" style="font-size:20px;">🇹🇼 MarketCapWatch 口徑：台灣 4.10 兆美元居第 7，台積電 1.66 兆第 10</h3>
+ <span class="today-badge">今日更新</span>
+ </div>
+ <p class="fact-text" style="font-size:16.5px;">美國以 <strong>79.03 兆美元</strong>（7,043 家）居首，中國 <strong>18.85 兆</strong>第 2、日本 <strong>7.93 兆</strong>第 3、印度 <strong>5.65 兆</strong>第 4、英國 <strong>4.53 兆</strong>第 5、加拿大 <strong>4.17 兆</strong>第 6、台灣 <strong>4.10 兆</strong>第 7（台積電 1.66 兆美元居全球企業第 10）。</p>
+ </div>
+ <div class="fact-card" style="padding: 14px 20px;">
+ <div class="fact-head">
+ <h3 class="fact-title" style="font-size:20px;">第 8 至第 10 名及雙口徑對照：南韓 3.41 兆、法國 2.90 兆、瑞士 2.81 兆</h3>
+ <span class="today-badge">今日更新</span>
+ </div>
+ <p class="fact-text" style="font-size:16.5px;">MarketCapWatch 第 8 為南韓（3.41 兆／2,875 家）、第 9 為法國（2.90 兆）、第 10 為瑞士（2.81 兆）；若切至 CompaniesMarketCap（大型企業口徑），台灣為 <strong>3.345 兆</strong>（113 家）同居第 7，瑞士 2.999 兆超越韓法居第 8。</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 8 -->
+ <section class="slide" data-slide="8" data-title="08 台灣股市重大事件" style="--accent:#fb923c;">
+ <div class="slide-glow" style="background: #fb923c;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#fdba74;">08 / 09 · 台灣股市</span>
+ <h2 class="slide-title">台灣股市重大事件：12/18 收 38,437.38 爆兆元巨量、週漲 1,623 點</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">最新收盤（12/18 週五）</span>
+ <span class="kpi-value">38,437.38 點（+0.44%）</span>
+ <span class="kpi-sub">單日漲 170.15 點；週漲 1,622.99 點（+4.41%）</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">台積電（2330）收盤</span>
+ <span class="kpi-value">2,125 元（+35 元）</span>
+ <span class="kpi-sub">漲 1.67% 獨撐大盤；鴻海 222.5 元（+3.01%）</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">櫃買與三大法人籌碼</span>
+ <span class="kpi-value">外資買超 207.71 億元</span>
+ <span class="kpi-sub">櫃買 300.16 點（-1.14%）；爆 1.02 兆成交量</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/20 全年盤點：週五劇震 1,278 點收 38,437.38 點，全年維持 32.7% 漲幅</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">經濟日報 / 三立 / TVBS 12/20</span></div>
+ </div>
+ <p class="fact-text">台股 <strong>12/18</strong> 開盤即衝破 39,000 點、盤中大漲 1,141 點見 39,409.04 點後回吐 85% 漲幅，終場收 <strong>38,437.38 點</strong>（+170.15 點）、成交爆出 <strong>1.02 兆元</strong>巨量、單週大漲 1,622.99 點；<strong>12/20</strong> 財經媒體盤點指出台股今年逼近 4.9 萬點後回檔逾兩成並改寫多項單日漲跌點紀錄，全年仍維持約 <strong>32.7%</strong> 漲幅。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">台積電收 2,125 元獨撐大盤；美光財測遜預期拖累記憶體、PCB 族重挫</h3>
+ <div class="fact-badges"><span class="fact-tag">口袋證券 / 中央社 12/18</span></div>
+ </div>
+ <p class="fact-text">權值股<strong>台積電 12/18</strong> 開 2,155 元收 <strong>2,125 元</strong>（+1.67%）、廣達漲 3.88%、鴻海漲 3.01%；惟美光財報創高但下季財測成長放緩致盤後挫逾 5%，引發台股記憶體與 PCB 材料急殺，華邦電跌停鎖 101.5 元、南亞科跌 8.98%、聯茂跌 8.90%；機器人（電機機械 +4.02%）與營建（+2.50%）逆勢走強。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">外資轉買超 207.7 億惟空單仍高；006208 通過 1 拆 6，12/25 行憲日休市</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">中央社 / CMoney 12/18–20</span></div>
+ </div>
+ <p class="fact-text">外資 12/18 由賣轉買超 <strong>207.71 億元</strong>（三大法人合買 205.02 億），但台指期外資淨空單仍高達 <strong>104,631 口</strong>且 12 月當沖比多日逾 44%；另富邦台 50（<strong>006208</strong>）分割案獲准擬 <strong>1 拆 6</strong> 降投資門檻，市場亦關注本週五（12/25）行憲紀念日台股休市一日的年末作帳節奏。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="twstk">
+ <div class="photo-viewport" onclick="openLightbox('twstk')">
+ <img id="img-twstk" data-img="IMG_TWSTK_1" src="" alt="台灣股市加權指數與半導體走勢" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('twstk', 0, this)">12/18 收 38,437 點巨量</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('twstk', 1, this)">族群輪動與年末焦點</button>
+ </div>
+ <span class="photo-source" id="src-twstk">來源：經濟日報 / 中央社 / 口袋證券 (2026/12/20)</span>
+ </div>
+ <p class="photo-caption" id="cap-twstk">週五台股盤中大漲逾千點後收斂，終場收 38,437.38 點爆 1.02 兆元大量、單週上漲 1,623 點；今日盤點全年高低震盪劇烈但仍守住逾三成漲幅。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">台股單週反彈逾 1,600 點、外資現貨回補 207 億元，但期貨淨空單仍逾 10 萬口且記憶體與 PCB 籌碼震盪；本週進入外資耶誕長假與 12/25 休市，盤面聚焦內資作帳與機器人、資安及 AI 權值表現。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- SLIDE 9 -->
+ <section class="slide" data-slide="9" data-title="09 台灣房地產重大事件" style="--accent:#a78bfa;">
+ <div class="slide-glow" style="background: #a78bfa;"></div>
+ <header class="slide-header">
+ <div class="header-left">
+ <span class="topic-pill" style="color:#c4b5fd;">09 / 09 · 台灣房市</span>
+ <h2 class="slide-title">台灣房地產重大事件：央行升息半碼卻大鬆綁限貸、12/20 產學看法分歧</h2>
+ </div>
+ <div class="date-badge">2026 年 11 月 — 12 月 20 日</div>
+ </header>
+ <div class="slide-body">
+ <div class="left-col">
+ <div class="kpi-row">
+ <div class="kpi-card">
+ <span class="kpi-label">12/18 生效央行利率決策</span>
+ <span class="kpi-value">升息半碼至 2.125%</span>
+ <span class="kpi-sub">終結連 10 凍；上修今年 GDP 預測至 13.50%</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/18 生效選擇性信用管制</span>
+ <span class="kpi-value">第 2 戶取消成數上限</span>
+ <span class="kpi-sub">法人/3戶/豪宅/餘屋提至 4 成；豪宅線 +1千萬</span>
+ </div>
+ <div class="kpi-card">
+ <span class="kpi-label">12/20 房市產學界反響</span>
+ <span class="kpi-value">房仲喊話：別再卡房貸</span>
+ <span class="kpi-sub">學者章定煊痛批央行「放火又救火」政策錯位</span>
+ </div>
+ </div>
+ <div class="cards-stack">
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/18 上路：央行終結連 10 凍升息半碼至 2.125%，同步 4 大措施大鬆綁房市</h3>
+ <div class="fact-badges"><span class="fact-tag">中央銀行新聞稿 12/17–18</span></div>
+ </div>
+ <p class="fact-text">央行理監事會考量通膨預期升溫決議升息 <strong>0.125%</strong>，惟鑑於不動產貸款集中度降至 <strong>33.73%</strong>（2006 年 4 月以來新低），同步自 12/18 起實施 4 大鬆綁：取消自然人第 2 戶 7 成上限、公司法人/第 3 戶/豪宅/餘屋上限由 3 成升至 <strong>4 成</strong>、全台豪宅門檻調高 <strong>1,000 萬元</strong>（北市 8 千萬）及刪除工業區閒置地管制。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/20 台北房仲公會大讚「心聲被聽見」，喊話銀行合理配置額度別再卡房貸</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">三立富房網 12/20</span></div>
+ </div>
+ <p class="fact-text">台北市不動產仲介公會理事長蘇金城 <strong>12/20</strong> 指出，此次取消第 2 戶貸款成數上限有助區分換屋與炒作、正面助益大於升息半碼利息成本，同時呼籲銀行應配合央行政策調整、別再卡房貸，但提醒在高房價所得比下，交易不會立刻全面反轉。</p>
+ </div>
+ <div class="fact-card">
+ <div class="fact-head">
+ <h3 class="fact-title">12/20 學者章定煊砲轟央行「放火又救火」，營建類股受惠鬆綁 12/18 逆勢漲</h3>
+ <div class="fact-badges"><span class="today-badge">今日更新</span><span class="fact-tag">風傳媒 / NOWnews 12/20</span></div>
+ </div>
+ <p class="fact-text">景文科大副教授章定煊 <strong>12/20</strong> 發文痛批央行一方面升息緊縮抗通膨、一方面放寬信用管制「放火又救火」，直指政策嚴重錯位，主張應將 LTV（貸款成數）工具移交住宅發展部門；市場面則先行反應鬆綁利多，12/18 上市建材營造類股逆勢大漲 <strong>2.50%</strong>（京城開盤鎖漲停）。</p>
+ </div>
+ </div>
+ </div>
+ <div class="right-col">
+ <div class="photo-panel" data-gallery="housing">
+ <div class="photo-viewport" onclick="openLightbox('housing')">
+ <img id="img-housing" data-img="IMG_HOUSE_1" src="" alt="央行升息與台灣房市信用管制鬆綁" />
+ <span class="zoom-hint">🔍 點擊放大</span>
+ </div>
+ <div class="photo-meta">
+ <div class="photo-controls-row">
+ <div class="photo-tabs">
+ <button class="photo-tab-btn active" onclick="switchPhoto('housing', 0, this)">央行升息與 4 大鬆綁</button>
+ <button class="photo-tab-btn" onclick="switchPhoto('housing', 1, this)">12/20 房仲與學者交鋒</button>
+ </div>
+ <span class="photo-source" id="src-housing">來源：中央銀行 / 三立 / 風傳媒 (2026/12/20)</span>
+ </div>
+ <p class="photo-caption" id="cap-housing">央行 12 月 18 日起升息半碼並大幅鬆綁第 2 戶限貸與豪宅門檻，12 月 20 日台北房仲公會呼籲銀行別再卡房貸，學者則批央行「放火又救火」。</p>
+ </div>
+ </div>
+ <div class="takeaway-box">
+ <span class="takeaway-label">核心觀察</span>
+ <p class="takeaway-text">台灣央行罕見採取「利率緊縮、信用鬆綁」雙軌政策，實質替換屋族與豪宅市場解套並激勵營建股反彈；後續實際成交量能否自 10 年低谷回溫，取決於銀行放款意願與首購利率衝上 3 字頭的負擔壓力。</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <div id="progress-bar" style="width: 10%;"></div>
+
+ <footer id="nav-dock">
+ <div class="dock-left">
+ <span style="color:#e2e8f0;font-weight:800;">2026.11–12.20 全球與台灣焦點簡報</span>
+ <span>｜</span>
+ <span><span class="dock-kbd">←</span> <span class="dock-kbd">→</span> 換頁</span>
+ <span><span class="dock-kbd">G</span> 目錄總覽</span>
+ <span><span class="dock-kbd">F</span> 全螢幕</span>
+ </div>
+ <div class="dock-dots" id="dock-dots"></div>
+ <div class="dock-right">
+ <button class="nav-btn" onclick="toggleOverview()">☰ 目錄總覽</button>
+ <button class="nav-btn" id="btn-prev" onclick="prevSlide()">← 上一頁</button>
+ <span class="slide-counter" id="slide-counter">01 / 10</span>
+ <button class="nav-btn" id="btn-next" onclick="nextSlide()">下一頁 →</button>
+ <button class="nav-btn" id="btn-fs" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+ </div>
+ </footer>
+
+ <div id="lightbox" onclick="if(event.target===this) closeLightbox()">
+ <img id="lb-img" src="" alt="放大檢視" />
+ <div class="lb-footer">
+ <div>
+ <div id="lb-cap" style="font-weight:700;margin-bottom:4px;"></div>
+ <div id="lb-src" style="font-size:16px;color:#94a3b8;"></div>
+ </div>
+ <button class="lb-close" onclick="closeLightbox()">✕ 關閉（ESC）</button>
+ </div>
+ </div>
+
+ <div id="overview-modal">
+ <div class="ov-header">
+ <div>
+ <h2 style="margin:0;font-size:34px;font-weight:800;color:#f8fafc;">簡報目錄總覽（共 10 頁）</h2>
+ <p style="margin:6px 0 0 0;font-size:18px;color:#94a3b8;">點擊任一頁面卡片即可立即跳轉</p>
+ </div>
+ <button class="lb-close" onclick="toggleOverview(false)">✕ 關閉（ESC）</button>
+ </div>
+ <div class="ov-grid" id="ov-grid"></div>
+ </div>
+
+ </div>
+ </div>
+
+ <script>
+const IMG = {
+ "IMG_IRAN_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>01 荷姆茲海峽油輪觸雷（2026/12/20）</text></svg>",
+ "IMG_IRAN_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>以政局衝突與美以會談（2026/12/20）</text></svg>",
+ "IMG_FED_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>02 華爾街四巫日反彈（2026/12/20）</text></svg>",
+ "IMG_FED_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>華許鷹派抗通膨路徑（2026/12/20）</text></svg>",
+ "IMG_USCN_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>03 川習會後聲明交鋒（2026/12/20）</text></svg>",
+ "IMG_USCN_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>中國介選與 AI 管制（2026/12/20）</text></svg>",
+ "IMG_UKR_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>04 克里米亞大橋二度遇襲（2026/12/20）</text></svg>",
+ "IMG_UKR_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>煉油廠打擊與三段停火（2026/12/20）</text></svg>",
+ "IMG_ASIA_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>05 日本安保三文件與抗議（2026/12/20）</text></svg>",
+ "IMG_ASIA_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>美韓峰會與駐軍施壓（2026/12/20）</text></svg>",
+ "IMG_TWARMS_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>06 F-16C Block 70 抵台東（2026/12/20）</text></svg>",
+ "IMG_TWARMS_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>豪豬法案與 M1A2T 戰備（2026/12/20）</text></svg>",
+ "IMG_GLOBAL_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>07 全球股市市值排行（2026/12/20）</text></svg>",
+ "IMG_TWSTK_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>08 台股加權指數 38,437.38（2026/12/20）</text></svg>",
+ "IMG_TWSTK_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>族群輪動與年末焦點（2026/12/20）</text></svg>",
+ "IMG_HOUSE_1": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>09 央行升息與房市鬆綁（2026/12/20）</text></svg>",
+ "IMG_HOUSE_2": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='540'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='50%25' fill='%2394a3b8' font-size='28' font-family='sans-serif' text-anchor='middle'>房仲與學者交鋒（2026/12/20）</text></svg>"
+};
+
+const GALLERIES = {
+ iran: [
+ { key: "IMG_IRAN_1", src: "來源：路透 / 半島電視台 (2026/12/20)", cap: "12 月 19 至 20 日伊朗通報荷姆茲海峽共 4 艘油輪觸雷起火，美國務卿盧比歐指出雖運油恢復但距離結束美伊戰事仍遠。" },
+ { key: "IMG_IRAN_2", src: "來源：鉅亨網 / 上報 (2026/12/20)", cap: "以色列新任總理艾森科特將於 12 月 22 日赴佛州會晤川普談伊朗戰事；國內前總理納坦雅胡號召推翻新政府引發特拉維夫警民衝突。" }
+ ],
+ fed: [
+ { key: "IMG_FED_1", src: "來源：AP / 經濟日報 / 鉅亨網 (2026/12/19–20)", cap: "12 月 18 日四巫日標普 500 收復 7,301 點，但聯準會主席華許與威廉斯展現堅決抗通膨立場，市場對 1 月再升息定價高達 80%。" },
+ { key: "IMG_FED_2", src: "來源：經濟日報 / 高盛報告 (2026/12/18–19)", cap: "Fed 18 名官員僅 1 人估明年降息，10 年期美債殖利率逼近 5%；高盛下修 2027 Q4 GDP 至 2% 並警「Fed 看跌選擇權」失效。" }
+ ],
+ uscn: [
+ { key: "IMG_USCN_1", src: "來源：上報 / 路透 / 中央社 (2026/12/19–20)", cap: "邁阿密川習會後美中各說各話，美國務院澄清中方涉台表述不準確，白宮並於 12 月 19 日延長中國介選調查專案小組至明年 1 月底。" },
+ { key: "IMG_USCN_2", src: "來源：路透 / 世界日報 / 中央社 (2026/12/19–20)", cap: "川普要求加速解密疑似中國干預 2020 大選敏感文件，同時美國商務部再增 47 家出口管制清單鎖定 AI 晶片供應鏈。" }
+ ],
+ ukraine: [
+ { key: "IMG_UKR_1", src: "來源：法新社 / 聯合早報 / ISW (2026/12/20)", cap: "12 月 20 日烏軍發動數百架無人機與飛彈再度襲擊克里米亞大橋，導致鐵路運輸 48 小時內二度停擺，雙方停火前夕遠程攻防持續升溫。" },
+ { key: "IMG_UKR_2", src: "來源：ISW / United24 / 聯合早報 (2026/12/20)", cap: "烏軍遠程打擊俄南部伊利斯基煉油廠引發大火，俄烏仍訂於 12 月 24 日起實施三輪各 3 天的歲末年初交火線停火。" }
+ ],
+ asia: [
+ { key: "IMG_ASIA_1", src: "來源：中央社 / Korea JoongAng Daily (2026/12/20)", cap: "日本內閣通過新版安保三文件規劃 5 年 66.3 兆日圓防衛費並研議核潛艦，隔日引發東京國會前大規模示威；美韓峰會則在貿易與駐軍費摩擦下仍同意推進核潛艦合作。" },
+ { key: "IMG_ASIA_2", src: "來源：PBS / Korea Times / USINDOPACOM (2026/12/18–20)", cap: "川普與李在明在海湖莊園談貿易逆差與每年 30 億美元駐軍費，雖釋出撤軍施壓訊號，仍重申促進半島對話並推動 OPCON 移交。" }
+ ],
+ twarms: [
+ { key: "IMG_TWARMS_1", src: "來源：中央社 / VOA / 世紀新聞 (2026/12/20)", cap: "第 3 批先頭 3 架全新製造 F-16C Block 70 戰機（6724、6726、6736）飛抵台東志航基地，累計交付達 8 架，同時美國會兩院已通過《豪豬法案》促加速軍售審批。" },
+ { key: "IMG_TWARMS_2", src: "來源：VOA / 中央社 / 上報 (2026/12/18–20)", cap: "美國眾議院通過《豪豬法案》力促給予台灣「北約＋」軍售審批待遇，國內 584 旅 M1A2T 戰車亦規劃旅級實彈測考衝刺全戰力。" }
+ ],
+ global: [
+ { key: "IMG_GLOBAL_1", src: "來源：MarketCapWatch（主）/ CompaniesMarketCap (12/20)", cap: "依 12/20 MarketCapWatch 榜單，台灣市值回升至 4.10 兆美元（2,388 家）穩居全球第 7，僅落後第 6 名加拿大 4.17 兆美元 0.07 兆，領先第 8 名南韓 3.41 兆約 0.69 兆。" }
+ ],
+ twstk: [
+ { key: "IMG_TWSTK_1", src: "來源：經濟日報 / 中央社 / 口袋證券 (2026/12/20)", cap: "週五台股盤中大漲逾千點後收斂，終場收 38,437.38 點爆 1.02 兆元大量、單週上漲 1,623 點；今日盤點全年高低震盪劇烈但仍守住逾三成漲幅。" },
+ { key: "IMG_TWSTK_2", src: "來源：口袋證券 / 中央社 (2026/12/18–20)", cap: "台積電收 2,125 元穩盤、機器人與營建族群大漲；美光財測偏溫拖累記憶體與 PCB 重挫，外資買超 207 億但期貨空單逾 10 萬口。" }
+ ],
+ housing: [
+ { key: "IMG_HOUSE_1", src: "來源：中央銀行 / 三立 / 風傳媒 (2026/12/20)", cap: "央行 12 月 18 日起升息半碼並大幅鬆綁第 2 戶限貸與豪宅門檻，12 月 20 日台北房仲公會呼籲銀行別再卡房貸，學者則批央行「放火又救火」。" },
+ { key: "IMG_HOUSE_2", src: "來源：三立富房網 / 風傳媒 / NOWnews (2026/12/20)", cap: "台北市房仲公會看好鬆綁有利剛性與換屋需求；學者章定煊則呼籲將房貸成數工具交由住宅主管機關統籌。" }
+ ]
+};
+
+// 以 MarketCapWatch 統計為主（2026-12-20），並提供 CompaniesMarketCap 供切換對照
+const MARKET_CAP_DATA = {
+ mcw: {
+ sub: "主統計口徑：MarketCapWatch（#1 美國 79.03 兆、#6 加拿大 4.17 兆、#7 台灣 4.10 兆／2,388 家）",
+ items: [
+ { rank: 1, name: "🇺🇸 美國", val: 79.03, cls: "is-us" },
+ { rank: 2, name: "🇨🇳 中國", val: 18.85, cls: "" },
+ { rank: 3, name: "🇯🇵 日本", val: 7.93, cls: "" },
+ { rank: 4, name: "🇮🇳 印度", val: 5.65, cls: "" },
+ { rank: 5, name: "🇬🇧 英國", val: 4.53, cls: "" },
+ { rank: 6, name: "🇨🇦 加拿大", val: 4.17, cls: "" },
+ { rank: 7, name: "🇹🇼 台灣", val: 4.10, cls: "is-taiwan" },
+ { rank: 8, name: "🇰🇷 南韓", val: 3.41, cls: "" },
+ { rank: 9, name: "🇫🇷 法國", val: 2.90, cls: "" },
+ { rank: 10, name: "🇨🇭 瑞士", val: 2.81, cls: "" }
+ ]
+ },
+ cmc: {
+ sub: "對照口徑：CompaniesMarketCap（大型指標企業彙總，台灣 3.345 兆美元／113 家）",
+ items: [
+ { rank: 1, name: "🇺🇸 美國", val: 78.53, cls: "is-us" },
+ { rank: 2, name: "🇨🇳 中國", val: 10.39, cls: "" },
+ { rank: 3, name: "🇯🇵 日本", val: 7.39, cls: "" },
+ { rank: 4, name: "🇮🇳 印度", val: 4.52, cls: "" },
+ { rank: 5, name: "🇬🇧 英國", val: 4.30, cls: "" },
+ { rank: 6, name: "🇨🇦 加拿大", val: 3.91, cls: "" },
+ { rank: 7, name: "🇹🇼 台灣", val: 3.35, cls: "is-taiwan" },
+ { rank: 8, name: "🇨🇭 瑞士", val: 3.00, cls: "" },
+ { rank: 9, name: "🇰🇷 南韓", val: 2.92, cls: "" },
+ { rank: 10, name: "🇫🇷 法國", val: 2.84, cls: "" }
+ ]
+ }
+};
+
+let currentSlide = 0;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const totalSlides = slides.length;
+
+function scaleDeck() {
+ const deck = document.getElementById('deck');
+ const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+ deck.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', scaleDeck);
+scaleDeck();
+
+document.querySelectorAll('img[data-img]').forEach(img => {
+ const key = img.getAttribute('data-img');
+ if (IMG[key]) img.src = IMG[key];
+});
+
+const dotsContainer = document.getElementById('dock-dots');
+const ovGrid = document.getElementById('ov-grid');
+slides.forEach((s, idx) => {
+ const dot = document.createElement('button');
+ dot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+ dot.onclick = () => goToSlide(idx);
+ dotsContainer.appendChild(dot);
+
+ const card = document.createElement('div');
+ card.className = 'ov-card' + (idx === 0 ? ' current' : '');
+ const thumbKey = s.querySelector('img[data-img]')?.getAttribute('data-img') || 'IMG_IRAN_1';
+ card.innerHTML = `<div class="ov-thumb"><img src="${IMG[thumbKey] || ''}" /></div><div class="ov-info"><div class="ov-num">${String(idx+1).padStart(2,'0')}</div><div class="ov-title">${s.getAttribute('data-title')}</div></div>`;
+ card.onclick = () => { goToSlide(idx); toggleOverview(false); };
+ ovGrid.appendChild(card);
+});
+
+function goToSlide(n) {
+ if (n < 0 || n >= totalSlides) return;
+ slides[currentSlide].classList.remove('active');
+ currentSlide = n;
+ slides[currentSlide].classList.add('active');
+ document.getElementById('slide-counter').textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${totalSlides}`;
+ document.getElementById('progress-bar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+ document.getElementById('btn-prev').disabled = currentSlide === 0;
+ document.getElementById('btn-next').disabled = currentSlide === totalSlides - 1;
+ document.querySelectorAll('.dot-btn').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+ document.querySelectorAll('.ov-card').forEach((c, i) => c.classList.toggle('current', i === currentSlide));
+}
+function nextSlide() { goToSlide(currentSlide + 1); }
+function prevSlide() { goToSlide(currentSlide - 1); }
+
+function switchPhoto(gal, idx, btn) {
+ const item = GALLERIES[gal][idx];
+ if (!item) return;
+ document.getElementById(`img-${gal}`).src = IMG[item.key] || '';
+ document.getElementById(`src-${gal}`).textContent = item.src;
+ document.getElementById(`cap-${gal}`).textContent = item.cap;
+ btn.parentElement.querySelectorAll('.photo-tab-btn').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+function openLightbox(gal) {
+ const img = document.getElementById(`img-${gal}`);
+ document.getElementById('lb-img').src = img.src;
+ document.getElementById('lb-cap').textContent = document.getElementById(`cap-${gal}`).textContent;
+ document.getElementById('lb-src').textContent = document.getElementById(`src-${gal}`).textContent;
+ document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+function toggleOverview(force) {
+ const m = document.getElementById('overview-modal');
+ const show = typeof force === 'boolean' ? force : !m.classList.contains('open');
+ m.classList.toggle('open', show);
+}
+function toggleFullscreen() {
+ if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+ else document.exitFullscreen().catch(() => {});
+}
+
+function renderMarketCap(mode) {
+ const data = MARKET_CAP_DATA[mode];
+ document.getElementById('mc-sub').textContent = data.sub;
+ document.getElementById('btn-mcw').classList.toggle('active', mode === 'mcw');
+ document.getElementById('btn-cmc').classList.toggle('active', mode === 'cmc');
+ const maxLog = Math.log10(80);
+ const list = document.getElementById('bar-list');
+ list.innerHTML = data.items.map(it => {
+ const pct = Math.max(12, Math.round((Math.log10(it.val) / maxLog) * 100));
+ return `<div class="bar-row ${it.cls}"><div class="bar-rank">#${it.rank}</div><div class="bar-country">${it.name}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><div class="bar-val">${it.val.toFixed(2)} 兆</div></div>`;
+ }).join('');
+}
+renderMarketCap('mcw');
+
+document.addEventListener('keydown', e => {
+ if (e.key === 'Escape') { closeLightbox(); toggleOverview(false); }
+ else if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+ else if (e.key === 'ArrowLeft') prevSlide();
+ else if (e.key.toLowerCase() === 'g') toggleOverview();
+ else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+});
+ </script>
+</body>
+</html>
