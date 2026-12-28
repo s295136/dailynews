@@ -45,31 +45,26 @@ KEY_HINTS = {
 
 
 def find_latest_briefing() -> str:
-    """優先使用最新更新的 latest.html（內含方案 C 指定新聞網址），其次才找 briefing_YYYY-MM-DD.html"""
-    candidates = []
+    """以檔名日期最新的 briefing_YYYY-MM-DD.html 為準；沒有日期檔時才退回 latest.html。
+
+    不再依「是否內含 article: 指定網址」挑檔，否則較新的週報若只有 SVG 佔位圖，
+    會被較舊但含指定網址的檔案蓋過。新檔沒有指定網址時，main() 會自動改用
+    方案 A 關鍵字搜尋補圖。
+    """
+    dated = []
+    for f in glob.glob("briefing_*.html"):
+        m = re.fullmatch(r"briefing_(\d{4}-\d{2}-\d{2})\.html", os.path.basename(f))
+        if m:
+            dated.append((m.group(1), f))
+
+    if dated:
+        dated.sort(reverse=True)
+        return dated[0][1]
+
     if os.path.exists("latest.html"):
-        candidates.append("latest.html")
-    briefings = [
-        f for f in sorted(glob.glob("briefing_*.html"), reverse=True)
-        if "summary" not in f.lower()
-    ]
-    candidates.extend(briefings)
+        return "latest.html"
 
-    if not candidates:
-        raise FileNotFoundError("找不到 latest.html 或 briefing_YYYY-MM-DD.html")
-
-    # 1. 優先挑選內含 "article:" 方案 C 指定網址的檔案（排除舊版純 SVG 佔位檔）
-    for path in candidates:
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                if '"article:' in f.read():
-                    return path
-        except Exception:
-            pass
-
-    # 2. 否則依修改時間取最新者
-    candidates.sort(key=lambda p: os.path.getmtime(p), reverse=True)
-    return candidates[0]
+    raise FileNotFoundError("找不到 latest.html 或 briefing_YYYY-MM-DD.html")
 
 
 def extract_article_images(article_url: str) -> list[str]:
