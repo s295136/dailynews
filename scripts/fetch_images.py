@@ -203,13 +203,13 @@ def collect_slide_queries(soup: BeautifulSoup) -> dict[str, str]:
 
         title_clean = re.sub(r"^.*?[：｜]\s*", "", title_el.get_text(strip=True)) if title_el else ""
         if key and fact_els:
-            f1 = re.sub(r"^\d+/\d+\s*", "", fact_els[0].get_text(strip=True))[:28]
+            f1 = re.sub(r"^\d+/\d+(?:[–\-~]\d+(?:/\d+)?)?\s*", "", fact_els[0].get_text(strip=True))[:28]
             queries[key] = f"{title_clean} {f1}".strip()
 
         key_2 = key.replace("_1", "_2")
         if len(tabs) > 1 and len(fact_els) > 1:
             tab2_text = tabs[1].get_text(strip=True)
-            f2 = re.sub(r"^\d+/\d+\s*", "", fact_els[1].get_text(strip=True))[:24]
+            f2 = re.sub(r"^\d+/\d+(?:[–\-~]\d+(?:/\d+)?)?\s*", "", fact_els[1].get_text(strip=True))[:24]
             queries[key_2] = f"{tab2_text} {f2}".strip()
 
     return queries
@@ -237,6 +237,12 @@ def main():
 
     for idx, (img_key, old_val) in enumerate(img_dict.items(), start=1):
         print(f"[{idx}/{len(img_dict)}] 處理 {img_key} ...")
+
+        # 若已內嵌實景照片（JPEG/PNG/WebP base64），直接保留並登記雜湊，避免被 RSS 搜尋覆蓋
+        if isinstance(old_val, str) and re.match(r"^data:image/(?:jpeg|png|webp);base64,", old_val):
+            used_hashes.add(hashlib.sha256(old_val.encode("utf-8")).hexdigest()[:12])
+            print("   ✔ [已內嵌實景圖] 直接保留，略過抓圖")
+            continue
 
         # 第一優先：方案 C 指定新聞網址（article:https://... 或 https://...）
         rel_path, new_data_uri = fetch_from_c_target(old_val, used_hashes)
