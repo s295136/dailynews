@@ -1,9 +1,7 @@
 name: Auto Fetch from Drive & Deploy Daily Briefing
 
 on:
-  # 1. 每天台灣時間 09:05 (UTC 01:05) 自動從 Google Drive 拉取最新簡報並部署
-  schedule:
-    - cron: '5 1 * * *'
+  # 1. 每日自動發布已於 2027-01-01 停用（改由 weekly_news 每週日出刊）
   # 2. 若手動上傳 briefing_*.html 或更新腳本到 main 分支也會觸發
   push:
     branches:
